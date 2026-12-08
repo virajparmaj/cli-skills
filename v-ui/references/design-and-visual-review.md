@@ -1,0 +1,32 @@
+# Design and visual review
+
+Use this guide for page-level web design and critique. User references, existing tokens, component behavior, and the scope of the change take priority. A site people read and an app people operate need different forms of hierarchy.
+
+## Start with the real content
+
+- Inspect the brief, existing routes and components, brand assets, screenshots, content, and data available for the requested surface. Identify who uses it, what they need first, and the primary action or question. Preserve verified facts and claims. Mark any sample data or substitute visuals clearly where users could mistake them for real ones.
+- When the direction is open, consider a few genuinely different compositions based on that material. For example, a restaurant can lead with a photograph of the room, a useful menu, or the visit details, depending on what the audience needs. A software page might lead with a task in the product or a clear explanation of its result. Pick the direction that best fits the goal, content, and assets. Use the chosen direction to set the focal point, typography, color roles, layout, and imagery.
+- Sketch the flow in a few lines before building. For each major section, name the reader's question or task and the content that answers it. Let real content determine section height and the number of sections. Borrow principles from references, such as how they establish reading order or show proof, and create an original composition.
+
+## Pages people read
+
+- Give the first screen a clear title, a primary action when the page has one, and a focal point that helps explain the subject. Write in concrete nouns and verbs. A feature heading should say what the product does, a button should say what happens next, and proof should be traceable to supplied facts. Remove redundant labels, repeated claims, and text that fills space without helping the reader.
+- Carry one coherent system across sections. Reuse the project's type, spacing and color roles, keep text aligned to shared edges where the composition calls for it, and vary the layout when the content changes shape. Use contrast and scale to set reading order. Repeated cards work when items are comparable. Decorative pills, outlines, gradients and shadows earn their place when they clarify a state, grouping, or brand expression.
+- Show the subject through the available evidence. A place or physical product often benefits from authentic photographs of the setting, object, or use. Software benefits from a recognizable task in its own UI with plausible data and a visible outcome. Use real product assets or a working example when available. For a staged scene, follow Stageshow and keep simulated controls inside that illustration.
+- Prefer project assets. When a visual gap remains, choose generated illustrations or appropriately licensed imagery that depicts the subject or its context. Search for the specific object, material, place, or action. Keep the title, creator, source, and license for sourced imagery and follow the attribution and reuse terms. Represent substitutes honestly, especially for real people, locations, and products. Use real brand marks from authorized sources when needed.
+- Plan the crop at narrow widths, give media stable dimensions, and prioritize the visual users see first. If motion adds useful feedback, continuity, or explanation, apply it selectively and keep the content usable with touch and reduced motion. Where an effect or video can fail to load, use an appropriate still or equivalent content.
+
+## Screens people operate
+
+- Identify the recurring job, the key question, and the next action. Give the list, editor, chart, or other region that serves that job the strongest placement. Keep stable navigation and use the project's existing components. A dense table or repeated panels can be the clearest presentation for comparable data.
+- Know the fields, units, and typical volume. Use available real data or representative fixtures for preview and testing. Compute displayed totals from their underlying data when the rows represent the same scope. Align comparable numbers, use consistent units and precision, and use color for status or emphasis with another cue when color carries meaning.
+- Exercise the meaningful states of the workflow, including loading, no results, zero values, and errors with recovery where relevant. Fit the narrow layout to the user's task. Keep the primary controls available and decide what to reflow, prioritize, or allow to scroll within its own region.
+
+## Redesign and visual review
+
+- For a review or substantial redesign, capture the affected running route before editing, with representative content and the states the task touches. Note the routes, forms, navigation, behaviors, and brand details to preserve. For a restyle, keep the existing structure unless the user requested a layout change. Check hierarchy, alignment, and interaction states before replacing components.
+- Use the project's browser or screenshot workflow. For page-level work, inspect desktop, tablet, and phone at representative widths such as 1440, 768, and 390 CSS pixels. Check additional widths when the layout changes near a breakpoint. Inspect the first viewport and a full scroll. Use a served production build when bundling or asset paths could change what users see.
+- In the browser, look for hard-to-read text, awkward wraps or gaps, misaligned edges, horizontal overflow, clipped or covered controls, missing assets, and unstable layout as content loads. Try long content where the UI reads from a CMS or user data. Exercise the affected links, menus, and forms with keyboard and touch where applicable. Review moving sections or media for readability with reduced motion and a usable fallback. For media-heavy changes, check that important visuals still load on a slower connection.
+- Prioritize a small number of observed problems by their effect on comprehension and use. Fix in scope, then recapture the affected widths and exercise the same flows to confirm the improvement and detect regressions. Apply the review scoring in `v-ui` to verified bugs. Report what was exercised and any meaningful limits when a running preview, viewport, or state was unavailable.
+
+Adapted from the page-planning and browser checks in [Taste Skill](https://github.com/Leonxlnx/taste-skill) and the app-screen, imagery, and redesign guidance in the [Taste Skill documentation](https://www.tasteskill.dev/docs).

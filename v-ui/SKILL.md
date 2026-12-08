@@ -1,16 +1,17 @@
 ---
 name: v-ui
-description: "Build, restyle, or review web UI using relevant Good CSS, Component Gallery, EasyUI, BoardUI, or Stageshow guidance. Preserve the project's framework and design system; distinguish working UI from staged illustrations."
+description: "Design, build, restyle, or review web pages, app screens, and components. Use art direction and responsive browser review for page-level work, plus Good CSS, Component Gallery, EasyUI, BoardUI, or Stageshow as needed. Preserve the project's stack and design system."
 ---
 
 # V UI
 
-Use one entry point to choose the right UI guidance for the user's task. The five bundled skills have different jobs. Read only the modules and references that improve the current work; invoking this skill does not require running every workflow.
+Start with the kind of UI the user needs and choose the relevant design guidance and implementation skills.
 
 ## Start with the requested result
 
 - Determine whether the user wants working application UI, a pattern comparison, a styling fix, a review, or a staged product illustration. A request to build a page, dashboard, form, or app means working UI unless the user asks for a mockup or demonstration.
 - Inspect the relevant existing UI and project conventions before choosing components. Preserve the user's design references, selected framework and libraries, existing tokens, and authorization boundaries. A review stays read-only; a styling request does not authorize a redesign.
+- For a new page or app screen, a substantial restyle or redesign, or a page-level visual critique, use [the design and visual review guide](references/design-and-visual-review.md). Start with the audience, the main action or question, and the material the project can actually show. For a targeted component or CSS change, use the relevant specialist and verify the affected UI.
 - Select the modules below yourself; do not ask the user to choose a skill. Ask about the actual desired result only when missing information materially changes the deliverable and cannot be inferred.
 
 ## Select the relevant modules
@@ -55,16 +56,17 @@ For monorepos or custom aliases, configure `boardui.json` in the destination pac
 | User request | Likely selection |
 | --- | --- |
 | Fix this mobile layout | Good CSS; keep the fix scoped. |
-| Build a working React dashboard | Good CSS, with EasyUI, BoardUI, or Component Gallery when a component decision benefits from them and the stack fits. |
+| Build a landing page for this product or business | Design and visual review guide for the page's story and composition. Use Good CSS for implementation and Stageshow if an authored product illustration is useful. |
+| Build a working React dashboard | Design and visual review guide for the task, data and states. Use Good CSS and bring in EasyUI, BoardUI, or Component Gallery when there is a concrete component decision. |
 | Should this interaction be a drawer or a dialog? | Component Gallery; compare the usage guidance before implementation. |
 | Add an EasyUI animated button | EasyUI and Good CSS. |
 | Build a BoardUI data table or chat page | BoardUI and compatible Good CSS guidance; verify setup, tokens, actual component API, and license availability. |
 | Make a looping product demo for the hero | Stageshow and Good CSS. |
-| Review this existing component without editing | Relevant styling or pattern guidance; report findings without mutations. |
+| Review this existing page without editing | Capture and inspect the running UI with the design and visual review guide. Report the highest-impact observations with evidence. |
 
 ## Finish at the right depth
 
-For implementation, verify the affected interactions, relevant states, responsive behavior, keyboard and focus behavior, and applicable reduced-motion handling. Run project checks appropriate to the change. Follow Stageshow's visual rehearsal workflow when creating a staged scene. Do not build extra test or audit machinery for trivial changes.
+For implementation, verify the affected interactions, relevant states, responsive behavior, keyboard and focus behavior, and applicable reduced-motion handling. For page-level work, inspect the rendered UI and recheck the widths and states affected by fixes. Run project checks appropriate to the change. Follow Stageshow's visual rehearsal workflow when creating a staged scene. Keep checks proportional to the task.
 
 Briefly identify which modules were useful, what changed or was found, the sources used when external components informed the work, and meaningful verification limits. Do not claim that automatic skill selection, upstream tags, or an unchecked visual preview proves correctness.
 

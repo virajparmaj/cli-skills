@@ -1,7 +1,7 @@
 interface:
   display_name: "V UI"
-  short_description: "Choose UI patterns, components, CSS, and demo guidance"
-  default_prompt: "Use $v-ui to handle this UI task, selecting only the relevant component, CSS, and demo guidance."
+  short_description: "Design, build, and visually review web UI"
+  default_prompt: "Use $v-ui to design, build, or review this UI with the guidance that fits the task and project."
 
 policy:
   allow_implicit_invocation: true
