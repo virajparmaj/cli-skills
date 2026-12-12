@@ -1,0 +1,4 @@
+interface:
+  display_name: "Professional Follow-Up"
+  short_description: "Decide when to follow up and draft the next message"
+  default_prompt: "Use $v-follow-up-mail to review this thread, decide whether and when to follow up, and draft the next message if appropriate."
