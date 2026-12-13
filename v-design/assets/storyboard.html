@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juicing lemons</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: auto; max-width: 1100px; padding: clamp(16px, 4vw, 48px); background: #f5f6f8; color: #172234; font: 16px/1.5 system-ui, sans-serif }
+  h1 { margin: 0; font-size: 1.6rem; letter-spacing: -.03em }
+  p { margin: 6px 0 20px; max-width: 65ch }
+  button { background: #172234; color: white; border: 0; border-radius: 6px; padding: 12px 18px; font: inherit; font-weight: 600; cursor: pointer }
+  button:hover { background: #344963 }
+  button:active { background: #071221 }
+  button:disabled { opacity: .7; cursor: wait }
+  :focus-visible { outline: 3px solid #005ac2; outline-offset: 4px }
+  section { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 24px; margin-top: 28px }
+  figure { margin: 0; min-width: 0 }
+  figure > svg, img { display: block; width: 100%; height: auto }
+  figcaption { margin-top: 8px; font-size: .9rem }
+  #status { margin: 12px 0 }
+  #out:empty { display: none }
+  a { display: block; color: #004d40; padding-block: 12px; overflow-wrap: anywhere }
+</style>
+</head>
+<body>
+<h1>Juicing lemons</h1>
+<p>A two-step kitchen tip, from rolling the whole fruit to catching the seeds.</p>
+<button type="button" id="export">Export all slides as PNG</button>
+<div id="status" role="status"></div>
+<section id="board" aria-label="Storyboard">
+  <!-- Replace the sample figures with the approved art in posting order. -->
+  <figure data-name="roll">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" role="img" fill="#172e28" font-family="Georgia, serif">
+      <title>Roll the lemon on the counter before cutting it.</title>
+      <rect width="1080" height="1350" fill="#fff7dc"/>
+      <text x="76" y="204" font-size="164" letter-spacing="-9">Roll it first.</text>
+      <text x="84" y="289" font-family="Arial, sans-serif" font-size="44">Press gently against the counter.</text>
+      <ellipse cx="537" cy="1053" rx="408" ry="43"/>
+      <g transform="rotate(-18 540 760)" stroke="#172e28" stroke-width="10">
+        <path d="M160 705C259 406 735 383 900 686C1006 675 1015 831 903 836C728 1137 297 1077 166 836C52 866 46 704 160 705Z" fill="#ffd733"/>
+        <path d="M877 668Q990 405 673 351Q652 550 877 668Z"/>
+        <path d="M867 646Q825 512 721 399" fill="none" stroke="#fff7dc" stroke-width="6"/>
+        <path d="M248 689Q311 577 465 555" fill="none" stroke="#fff7dc" stroke-width="28" stroke-linecap="round"/>
+        <path d="M680 909l8 -6M745 878l8 -6M737 932l8 -6M805 839l8 -6M626 944l8 -6" stroke-linecap="round"/>
+      </g>
+      <path d="M93 723h93M127 661h109M198 599h79" stroke="#172e28" stroke-width="10" stroke-linecap="round"/>
+      <text x="780" y="1251" font-family="Arial, sans-serif" font-size="38">Swipe</text>
+      <path d="M901 1225h24M889 1240h28" fill="none" stroke="#172e28" stroke-width="5"/>
+      <ellipse cx="968" cy="1236" rx="37" ry="25" fill="#ffd733" stroke="#172e28" stroke-width="5" transform="rotate(-20 968 1236)"/>
+    </svg>
+    <figcaption>1. Roll the fruit</figcaption>
+  </figure>
+  <figure data-name="strain">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" role="img" fill="#fff7dc" font-family="Georgia, serif">
+      <title>Squeeze the halved lemon over a sieve to catch the seeds.</title>
+      <rect width="1080" height="1350" fill="#172e28"/>
+      <g transform="translate(524 362) rotate(16)">
+        <circle r="290" fill="#ffd733"/>
+        <circle r="252" fill="#fff7dc"/>
+        <path id="segment" d="M-74 -205Q0 -235 74 -205L14 -44Q0 -15 -14 -44Z" fill="#ffd733"/>
+        <use href="#segment" transform="rotate(45)"/><use href="#segment" transform="rotate(90)"/>
+        <use href="#segment" transform="rotate(135)"/><use href="#segment" transform="rotate(180)"/>
+        <use href="#segment" transform="rotate(225)"/><use href="#segment" transform="rotate(270)"/>
+        <use href="#segment" transform="rotate(315)"/>
+        <path d="M14 135Q-42 215 -46 163Q-45 138 14 135M-67 -111Q-142 -134 -119 -158Q-96 -170 -67 -111" fill="#172e28"/>
+      </g>
+      <path d="M444 667q-55 87 0 87q55 0 0 -87M581 730q-48 76 0 76q48 0 0 -76M647 650q-36 64 0 64q36 0 0 -64" fill="#ffd733"/>
+      <defs>
+        <pattern id="mesh" width="32" height="32" patternUnits="userSpaceOnUse">
+          <path d="M0 0L32 32M32 0L0 32" fill="none" stroke="#fff7dc" stroke-width="4"/>
+        </pattern>
+      </defs>
+      <path d="M208 837C247 1070 755 1070 794 837Z" fill="url(#mesh)" stroke="#fff7dc" stroke-width="10"/>
+      <path d="M126 837H812" stroke="#fff7dc" stroke-width="20" stroke-linecap="round"/>
+      <rect x="806" y="813" width="299" height="48" rx="18" fill="#ffd733"/>
+      <text x="73" y="1183" font-size="139" letter-spacing="-7">Skip the seeds.</text>
+      <text x="82" y="1268" font-family="Arial, sans-serif" font-size="44">Halve the lemon and squeeze over a sieve.</text>
+    </svg>
+    <figcaption>2. Strain the juice</figcaption>
+  </figure>
+</section>
+<section id="out" aria-label="Save individual PNGs"></section>
+<script>
+const button = document.querySelector('#export');
+const output = document.querySelector('#out');
+const message = document.querySelector('#status');
+
+async function renderSlide(svg) {
+  const {width, height} = svg.viewBox.baseVal;
+  if (!width || !height) throw new Error('Missing SVG viewBox.');
+  const canvas = document.createElement('canvas');
+  canvas.width = width * 2;
+  canvas.height = height * 2;
+  const art = svg.cloneNode(true);
+  art.setAttribute('width', canvas.width);
+  art.setAttribute('height', canvas.height);
+  const source = new XMLSerializer().serializeToString(art);
+  const image = new Image();
+  image.src = URL.createObjectURL(new Blob([source], {type: 'image/svg+xml'}));
+  try {
+    await image.decode();
+    canvas.getContext('2d').drawImage(image, 0, 0);
+    return await new Promise((resolve, reject) => {
+      canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('PNG encoding failed.')), 'image/png');
+    });
+  } finally {
+    URL.revokeObjectURL(image.src);
+  }
+}
+
+button.addEventListener('click', async () => {
+  button.disabled = true;
+  for (const link of output.querySelectorAll('a')) URL.revokeObjectURL(link.href);
+  output.replaceChildren();
+  const slides = document.querySelectorAll('#board > figure');
+  let index = 0;
+  try {
+    for (const slide of slides) {
+      index++;
+      message.textContent = 'Rendering ' + index + ' of ' + slides.length + '…';
+      const blob = await renderSlide(slide.querySelector('svg'));
+      const slug = (slide.dataset.name || 'slide').replace(/[^a-z0-9_-]+/gi, '-');
+      const name = String(index).padStart(2, '0') + '-' + slug + '.png';
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = name;
+      link.textContent = name;
+      const preview = new Image();
+      preview.alt = slide.querySelector('title')?.textContent || name;
+      preview.src = link.href;
+      const figure = document.createElement('figure');
+      figure.append(preview, link);
+      output.append(figure);
+      link.click();
+    }
+    message.textContent = 'PNGs ready. If downloads were blocked, save each image below.';
+  } catch (error) {
+    message.textContent = 'Could not export slide ' + index + '. ' + error.message;
+  } finally {
+    button.disabled = false;
+  }
+});
+</script>
+</body>
+</html>

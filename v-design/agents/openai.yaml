@@ -1,0 +1,4 @@
+interface:
+  display_name: "Brand Design Kit"
+  short_description: "Design distinctive websites, social carousels and flyers"
+  default_prompt: "Use $v-design to audit this landing page for generic styling and suggest changes that fit our brand."

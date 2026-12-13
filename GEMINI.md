@@ -12,7 +12,7 @@ When the user invokes a skill to perform a task (for example, `v-auth` or "use v
 
 For each verified bug, give the reachable trigger and evidence, frequency (1-10) in current usage, impact (1-10), brief reasons for both ratings, and `frequency x impact = score`. Keep confidence separate. The default fix threshold is 5: defer lower-scoring issues once in an existing local backlog or the report's **Deferred issues** list; create remote issues only with authorization. Scores of 5 or more permit only in-scope, authorized fixes. Checklist examples are inspection prompts. Re-review affected code after changes; expand only for new evidence or failed checks.
 
-## Registered Skill Directory Names (40 primary skills)
+## Registered Skill Directory Names
 - `v-auth`: Authentication, authorization, session integrity, protected routes, and Supabase RLS audit.
 - `v-backtest-audit`: Backtest & signal evaluation leakage, lookahead, and realism audit.
 - `v-backtest-report`: Standardized, assumption-honest quantitative backtest report generation.
@@ -20,6 +20,7 @@ For each verified bug, give the reachable trigger and evidence, frequency (1-10)
 - `v-chrome-extension`: Chrome Web Store pre-release compliance and security audit.
 - `v-dataset`: Pre-training dataset audit (missingness, imbalance, split overlap, leakage).
 - `v-declutter`: Audit and streamline local repository file architecture, directory hierarchy, naming redundancy, fragmented patch sprawl, Lovable/GPT-Engineer boilerplate, and dead code while strictly preserving functionality and test suites.
+- `v-design`: Brand-specific website builds and audits with Unvibe, plus social flyers and carousels with HTML preview and PNG export.
 - `v-duckdb-layer`: DuckDB/Parquet data layer schema drift, timezone, and key uniqueness audit.
 - `v-frontend`: Vite + React + TS + Tailwind frontend performance, bundles, and query waterfall audit.
 - `v-git`: Write short, low-effort conventional commit messages from git status/diff.
@@ -54,7 +55,7 @@ For each verified bug, give the reachable trigger and evidence, frequency (1-10)
 - `v-vibe-ml`: Post-vibe AI/LLM/agent audit (prompt injection, tenant spend caps, model fallback, evals, RAG isolation).
 - `v-vibe-web`: Post-vibe website & marketing audit (the 12 essentials of a real site vs fake vibe site, Google 20-point technical SEO & ranking checklist, GEO/AI search discovery, 20-point speedmaxxing, design slop, UX trust, Core Web Vitals).
 
-## UI specialists (5 skills, 45 total)
+## UI specialists
 
 - `boardui`: Work within an existing or explicitly selected BoardUI design system.
 - `component-gallery`: Find suitable interface patterns and adapt them to the project.
@@ -64,4 +65,4 @@ For each verified bug, give the reachable trigger and evidence, frequency (1-10)
 
 ## Install or refresh
 
-Run `python3 scripts/install-skills.py` from this checkout to preview changes, then add `--apply` to install. The installer links all 45 skills into Codex and existing Claude, Gemini, and OpenCode skill folders. It preserves unrelated skills and real directories, and removes retired aliases only when their links belong to this checkout. Run with `--check` to verify the installation. Use `--target <skills-directory>` to select an exact destination.
+Run `python3 scripts/install-skills.py` from this checkout to preview changes, then add `--apply` to install. The installer links the collection into Codex and existing Claude, Gemini, and OpenCode skill folders. It preserves unrelated skills and real directories, and removes retired aliases only when their links belong to this checkout. Run with `--check` to verify the installation. Use `--target <skills-directory>` to select an exact destination.

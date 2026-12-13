@@ -1,6 +1,6 @@
 # CLI skills
 
-45 reusable skills: 40 primary workflows and 5 UI specialists. This checkout is the source; installed symlinks keep local improvements available across projects.
+This checkout contains 43 primary workflows and 5 UI specialists. Installed symlinks keep local improvements available across projects.
 
 The [latest skill-by-skill review](reviews/2026-11-06-skills.md) records robustness fixes, current-source updates, measured efficiency, and validation limits. A [JSON version](reviews/2026-11-06-skills.json) includes resource and change coverage for every skill.
 
@@ -27,6 +27,10 @@ Repeat `--target` for multiple directories. Add `--report /tmp/skills-install.js
 ## Choose a skill
 
 Invoke a skill by name, such as `$v-auth`, `$v-readme`, or `$v-git`, with the task you want performed. [GEMINI.md](GEMINI.md) lists the collection. Reviews stay read-only; commit, push, and external publication require the corresponding user request. Personal Git work uses `main` and the configured human identity.
+
+## Brand design
+
+Use [`$v-design`](v-design/SKILL.md) to build or audit a website with Unvibe, or to storyboard a social carousel or flyer and export approved PNGs. Try `$v-design Audit this homepage for generic styling and check the contrast.`
 
 ## Conservative housekeeping
 
