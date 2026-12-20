@@ -1,0 +1,4 @@
+interface:
+  display_name: "Objective Resume Review"
+  short_description: "Objective, evidence-based resume evaluation and rewrite"
+  default_prompt: "Use $v-resume-review to evaluate this resume against the target role and rewrite weak bullets using only verified evidence."

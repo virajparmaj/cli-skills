@@ -1,6 +1,6 @@
 # CLI skills
 
-This checkout contains 43 primary workflows and 5 UI specialists. Installed symlinks keep local improvements available across projects.
+This checkout contains 44 primary workflows and 5 UI specialists. Installed symlinks keep local improvements available across projects.
 
 The [latest skill-by-skill review](reviews/2026-11-06-skills.md) records robustness fixes, current-source updates, measured efficiency, and validation limits. A [JSON version](reviews/2026-11-06-skills.json) includes resource and change coverage for every skill.
 

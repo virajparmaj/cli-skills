@@ -37,6 +37,7 @@ For each verified bug, give the reachable trigger and evidence, frequency (1-10)
 - `v-readme`: Transform app, desktop software, or web README into user-first product documentation with auto-detected app type.
 - `v-regression-diagnostics`: Statistical validity checks for regression and hypothesis models.
 - `v-reset-usage`: One conservative housekeeping pass; apply only small verified internal cleanup, audit dependencies/schedules/storage, and skip uncertain or protected changes.
+- `v-resume-review`: Objective, evidence-based resume evaluation, JD alignment, and truthful revision without fabricated claims.
 - `v-run-ledger`: Zero-infra experiment tracking appending runs to `experiments/runs.csv`.
 - `v-scaffold`: Scaffold new web or python projects with Veer's stack conventions.
 - `v-scripts`: Engineering audit for dead code, build latency, and performance bottlenecks.
