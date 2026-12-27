@@ -1,8 +1,10 @@
 # CLI skills
 
-This checkout contains 44 primary workflows and 5 UI specialists. Installed symlinks keep local improvements available across projects.
+This checkout contains 54 primary workflows and 5 UI specialists. Installed symlinks keep local improvements available across projects.
 
-The [latest skill-by-skill review](reviews/2026-11-06-skills.md) records robustness fixes, current-source updates, measured efficiency, and validation limits. A [JSON version](reviews/2026-11-06-skills.json) includes resource and change coverage for every skill.
+The [December workflow review](reviews/2026-12-27-workflows.md) covers 37 primary workflows and all five UI specialists, with regression evidence and validation limits.
+
+The [November skill-by-skill review](reviews/2026-11-06-skills.md) records robustness fixes, current-source updates, measured efficiency, and validation limits. A [JSON version](reviews/2026-11-06-skills.json) includes resource and change coverage for every skill.
 
 ## Install into your workflow
 
@@ -55,7 +57,7 @@ Run all regression suites as well:
   --skill-test-python /path/to/ml-project/.venv/bin/python
 ```
 
-Repository tests use the validator's interpreter. Skill tests use `--skill-test-python` (the same interpreter by default); choose an existing environment with the dependencies required by those skills, including pandas, NumPy, and scikit-learn for baseline tests. Skipped tests produce an incomplete-check error instead of a successful validation. Add `--report /tmp/skills-check.json` for a machine-readable result, or `--json` for JSON output. Syntax checks run concurrently with a default of four workers; use `--jobs 1` for sequential execution.
+Repository tests use the validator's interpreter. Skill tests use `--skill-test-python` (the same interpreter by default); choose an existing environment with the dependencies required by those skills, including pandas, NumPy, scikit-learn, DuckDB, PyArrow and pytest. Skipped tests produce an incomplete-check error instead of a successful validation. Add `--report /tmp/skills-check.json` for a machine-readable result, or `--json` for JSON output. Syntax checks run concurrently with a default of four workers; use `--jobs 1` for sequential execution.
 
 To run just the repository tooling tests:
 
@@ -64,3 +66,28 @@ To run just the repository tooling tests:
 ```
 
 The tests cover collection validation, skipped-test detection, installation, repeat runs, nested skill discovery, conflict preservation, retired-link ownership, and source/destination isolation. The Skill Creator's `quick_validate.py` can additionally validate skill frontmatter. Domain helpers use the target project's Python or Node dependencies; avoid installing model or browser packages globally.
+
+## Everyday workflows
+
+| Request | Entry point |
+| --- | --- |
+| Where did we leave off? | [v-resume-project](v-resume-project/SKILL.md) checks current work against prior plans. |
+| Get this running locally | [v-dev](v-dev/SKILL.md) verifies the local stack and reports how to stop it. |
+| Can I remove this field? | [v-impact](v-impact/SKILL.md) checks consumers and existing Graphify evidence. |
+| Which features really work? | [v-feature-audit](v-feature-audit/SKILL.md) traces each promised outcome. |
+| Did this merge lose rows? | [v-data-diff](v-data-diff/SKILL.md) compares two snapshots by stable key. |
+| Which skills do I actually use? | [v-skill-analytics](v-skill-analytics/SKILL.md) measures local reads and mentions. |
+| Check this API or Codex setting | [v-openai-docs](v-openai-docs/SKILL.md) combines current official sources and local evidence. |
+| Improve or rename a personal skill | [v-skill-creator](v-skill-creator/SKILL.md) checks overlap, behavior, packaging and installation. |
+| How much did verified results cost? | [v-treg-report](v-treg-report/SKILL.md) reads the local ledger offline. |
+
+The personal docs and creator workflows reuse available managed guidance. Explicitly invoke the prefixed name to select the personal workflow. The five UI skills now use v-prefixed names too. Their underlying library names and package commands are unchanged.
+
+Run these helpers from the checkout with a suitable local interpreter. Data comparison requires pandas and PyArrow for Parquet. The analytics helper uses the Python standard library.
+
+```bash
+python3 v-data-diff/scripts/compare.py old.csv new.csv --key id
+python3 v-skill-analytics/scripts/usage.py --exclude "$PWD" --period month
+```
+
+A comparison blocked by missing or duplicate keys returns status 1 with aggregate diagnostics. Treat nested Parquet columns separately. The comparison targets flat tables. Usage estimates depend on locally retained command records. A prompt mention or file read alone cannot establish successful task completion.
