@@ -27,6 +27,8 @@ Distinguish measured or traced facts from unresolved hypotheses. Never report an
 5. Crypto/time-series data: `scripts/funding-grid-check.py <repo> --file <data>` for interval grid, tz, gaps, and annualization constants.
 6. Load [references/dataset-playbook.md](references/dataset-playbook.md) for the judgment table and output contract.
 
+CSV pairs compare exact decoded fields by column name, including leading zeros. Mixed CSV/Parquet pairs use inferred types. Counts refer to unique row signatures. Validate entity overlap separately at the intended grain, especially when labels or split-only columns differ. Use v-data-diff for snapshot changes.
+
 ## Output rules
 
 - Severity-ranked findings, each labeled **Confirmed from data** (profiler measured it) or **Strongly inferred** (code pattern only).

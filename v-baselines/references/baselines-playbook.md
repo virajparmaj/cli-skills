@@ -43,8 +43,7 @@ One CV standard deviation is a descriptive heuristic, not a hypothesis test or p
 - One markdown table: `model | metric mean ± std | fit time`.
 - One-paragraph verdict using the rules above — always compared against dummy and
   linear, never a bare "XGBoost got 0.84".
-- If `experiments/runs.csv` exists, append one row per baseline so the comparison
-  persists (pairs with `v-run-ledger`).
+- Use --repo for requested logging to a compatible existing experiments/runs.csv. Without it, compare only.
 
 ## Not this skill's job
 

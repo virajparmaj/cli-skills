@@ -25,7 +25,7 @@ import json
 import math
 import sys
 from dataclasses import dataclass, field
-from datetime import date, datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 # Optional heavy deps. Guarded so the script degrades to stdlib CSV parsing.
@@ -119,6 +119,43 @@ def _parse_returns(values: list, as_percent: bool) -> list[float]:
     return result
 
 
+def _periods(dates: list[str]) -> list:
+    """Use actual time order. Never reorder one input independently."""
+    if all(d.isdecimal() for d in dates):
+        values = [int(d) for d in dates]
+    else:
+        values = []
+        for d in dates:
+            try:
+                stamp = datetime.fromisoformat(d + "-01" if len(d) == 7 and d[4] == "-" else d)
+            except ValueError as exc:
+                raise ValueError("Expected ISO dates, YYYY-MM or numeric period IDs") from exc
+            if stamp.tzinfo:
+                stamp = stamp.astimezone(timezone.utc).replace(tzinfo=None)
+            values.append(stamp)
+    if any(a >= b for a, b in zip(values, values[1:])):
+        raise ValueError("Periods must be strictly increasing and unique")
+    return values
+
+
+def _weights(headers, records, dates, dated, date_col):
+    key = date_col if date_col in headers else _pick_column(headers, DATE_ALIASES)
+    assets = [h for h in headers if h != key]
+    if bool(key) != dated or not assets:
+        raise ValueError("Supply asset weights with the same date convention as returns")
+    rows, labels = [], []
+    for record in records:
+        if key:
+            labels.append(str(record.get(key)))
+        values = [_to_float(record.get(c)) for c in assets]
+        if any(v is None or not math.isfinite(v) for v in values):
+            raise ValueError("Each asset weight must be finite and present")
+        rows.append(values)
+    if len(rows) != len(dates) or (key and _periods(labels) != _periods(dates)):
+        raise ValueError("Asset weights must match return periods and row count")
+    return rows
+
+
 def load_with_pandas(
     path: Path,
     date_col: str | None,
@@ -146,24 +183,21 @@ def load_with_pandas(
     else:
         dates = [str(i) for i in range(len(returns))]
 
+    if dcol:
+        _periods(dates)
     weights_rows = None
     if weights_path is not None:
-        weights_rows = _load_weights_pandas(weights_path)
+        weights_rows = _load_weights_pandas(weights_path, dates, bool(dcol), date_col)
     return Series(dates=dates, returns=returns, weights_rows=weights_rows)
 
 
-def _load_weights_pandas(path: Path) -> list[list[float]]:
+def _load_weights_pandas(path: Path, dates, dated, date_col) -> list[list[float]]:
     if path.suffix.lower() in {".parquet", ".pq"}:
         frame = pd.read_parquet(path)
     else:
         frame = pd.read_csv(path)
     headers = [str(c) for c in frame.columns]
-    dcol = _pick_column(headers, DATE_ALIASES)
-    asset_cols = [h for h in headers if h != dcol]
-    rows: list[list[float]] = []
-    for _, row in frame.iterrows():
-        rows.append([float(_to_float(row[c]) or 0.0) for c in asset_cols])
-    return rows
+    return _weights(headers, frame.to_dict("records"), dates, dated, date_col)
 
 
 def load_with_stdlib(
@@ -197,13 +231,15 @@ def load_with_stdlib(
             dates.append(str(row.get(dcol)) if dcol else str(i))
     returns = _parse_returns(raw_returns, as_percent)
 
+    if dcol:
+        _periods(dates)
     weights_rows = None
     if weights_path is not None:
-        weights_rows = _load_weights_stdlib(weights_path)
+        weights_rows = _load_weights_stdlib(weights_path, dates, bool(dcol), date_col)
     return Series(dates=dates, returns=returns, weights_rows=weights_rows)
 
 
-def _load_weights_stdlib(path: Path) -> list[list[float]]:
+def _load_weights_stdlib(path: Path, dates, dated, date_col) -> list[list[float]]:
     if path.suffix.lower() in {".parquet", ".pq"}:
         raise RuntimeError(
             "Parquet weights require pandas + pyarrow. Install with: "
@@ -212,12 +248,7 @@ def _load_weights_stdlib(path: Path) -> list[list[float]]:
     with path.open(newline="") as handle:
         reader = csv.DictReader(handle)
         headers = reader.fieldnames or []
-        dcol = _pick_column(headers, DATE_ALIASES)
-        asset_cols = [h for h in headers if h != dcol]
-        rows: list[list[float]] = []
-        for row in reader:
-            rows.append([float(_to_float(row.get(c)) or 0.0) for c in asset_cols])
-    return rows
+        return _weights(headers, reader, dates, dated, date_col)
 
 
 def load_series(
@@ -535,7 +566,7 @@ def main(argv: list[str] | None = None) -> int:
         "returns_file": str(returns_path),
         "weights_file": str(weights_path) if weights_path else None,
         "loader": loader,
-        "generated_utc": datetime.utcnow().isoformat(timespec="seconds") + "Z",
+        "generated_utc": datetime.now(timezone.utc).replace(tzinfo=None).isoformat(timespec="seconds") + "Z",
         "freq": args.freq if args.periods_per_year is None else "custom",
     }
 

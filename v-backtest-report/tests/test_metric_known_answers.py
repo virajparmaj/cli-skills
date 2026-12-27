@@ -15,6 +15,23 @@ SPEC.loader.exec_module(metrics)
 
 
 class ReportMetricTests(unittest.TestCase):
+    def test_return_order_and_weight_alignment(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path, w = Path(tmp)/'returns.csv', Path(tmp)/'weights.csv'
+            for load in (metrics.load_with_stdlib, metrics.load_with_pandas):
+                for day in ('01','02'):
+                    path.write_text(f'date,return\n2024-01-02,.1\n2024-01-{day},.2\n')
+                    with self.assertRaisesRegex(ValueError, 'increasing'):
+                        load(path, None, None, None, False)
+                path.write_text('date,return\n2024-01-01,.1\n2024-01-02,.2\n')
+                for weights in ('date,x\n2024-01-01,.1\n','date,x\n2020-01-01,.1\n2020-01-02,.2\n',
+                                'date,x\n2024-01-01,.1\n2024-01-02,\n'):
+                    w.write_text(weights)
+                    with self.assertRaisesRegex(ValueError, 'weight'):
+                        load(path, None, None, w, False)
+                w.write_text('date,x\n2024-01-01,.1\n2024-01-02,.2\n')
+                self.assertEqual(load(path, None, None, w, False).weights_rows, [[.1],[.2]])
+
     def test_percent_units_are_identical_in_both_loaders(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / 'returns.csv'

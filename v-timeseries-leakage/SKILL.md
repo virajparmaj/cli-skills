@@ -25,6 +25,8 @@ Distinguish measured or traced facts from unresolved hypotheses. Never report an
 3. Load [references/leakage-playbook.md](references/leakage-playbook.md) for the three leakage classes, the verdict rules, and the output contract.
 4. Trace each flagged line in context, decide the per-pipeline verdict, and write the findings.
 
+Check a boundary example for each split. Compare the latest feature publication or revision, last training label availability and first validation decision on one clock. Account for overlapping horizons and repeated entity timestamps. A gap in rows does not establish an elapsed-time gap with irregular observations.
+
 ## Output rules
 
 - Give each pipeline one verdict: **LEAKING** / **CLEAN** / **UNVERIFIED**.

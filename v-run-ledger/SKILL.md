@@ -26,6 +26,8 @@ Log measured run facts and supplied parameters. Do not manufacture metrics, over
 4. Model card: read the winning row + training script and write `models/<run-id>-card.md` per the template.
 5. Load [references/ledger-playbook.md](references/ledger-playbook.md) for the schema, card template, and output contract.
 
+Before ranking, confirm the metric direction and compare data hashes, targets, split protocols and units. If those differ, report separate groups or explicitly qualify the numerical ranking. Record Git state before the ledger write. Do not log secrets in parameters or notes.
+
 ## Output contract
 
 - On log: echo the single appended row verbatim, then the ledger path and total row count. No other text.

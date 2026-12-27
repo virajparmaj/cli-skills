@@ -7,7 +7,7 @@ index is datetime (-> TimeSeriesSplit instead of StratifiedKFold), then runs
 Dummy, Linear (LogisticRegression/Ridge), RandomForest, and XGBoost (if
 installed) -- each wrapped in a Pipeline sharing one splitter and a fixed seed.
 Prints a results table and a verdict on whether the fancy model beats the
-baselines by more than CV noise. Appends to experiments/runs.csv when it exists
+baselines by more than CV noise. Appends to a compatible experiments/runs.csv only with --repo
 (v-run-ledger).
 
 Requires scikit-learn and pandas; xgboost is optional. Python 3.11+. Read-only
@@ -46,16 +46,23 @@ def load_xy(path: Path, target: str, datetime_col: str | None):
         parsed = pd.to_datetime(df[datetime_col], errors="raise", utc=True)
         if parsed.isna().any():
             raise ValueError(f"datetime column '{datetime_col}' has missing dates")
-        df = df.loc[parsed.sort_values(kind="stable").index]
+        df = df.iloc[parsed.to_numpy().argsort(kind="stable")]
+        is_temporal = True
+    elif isinstance(df.index, pd.DatetimeIndex):
+        if df.index.hasnans:
+            raise ValueError("datetime index has missing dates")
+        df = df.sort_index(kind="stable")
         is_temporal = True
     else:
         for c in df.columns:
+            if pd.api.types.is_numeric_dtype(df[c]):
+                continue
             if c != target and ("date" in c.lower() or "time" in c.lower()):
                 try:
                     parsed = pd.to_datetime(df[c], errors="raise", utc=True)
                     if parsed.isna().any():
                         continue
-                    df = df.loc[parsed.sort_values(kind="stable").index]
+                    df = df.iloc[parsed.to_numpy().argsort(kind="stable")]
                     datetime_col = c
                     is_temporal = True
                     break
@@ -173,13 +180,13 @@ def append_ledger(repo: Path, path: Path, task: str, scoring: str, results: dict
     ledger = repo / "experiments" / "runs.csv"
     if not ledger.exists():
         return
-    import hashlib
-    import json
     import uuid
     from datetime import datetime, timezone
     with ledger.open(newline="") as fh:
         fields = next(csv.reader(fh), [])
-    if not fields:
+    required = {"run_id", "utc_time", "model", "metric_name", "metric_mean", "metric_std", "note"}
+    if not required.issubset(fields):
+        print("Skipped incompatible run ledger header", file=sys.stderr)
         return
     with ledger.open("a", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=fields)
@@ -206,7 +213,7 @@ def main() -> int:
     ap.add_argument("--task", choices=("auto", "classification", "regression"), default="auto",
                     help="override task inference for integer-valued regression or categorical targets")
     ap.add_argument("--gap", type=int, default=0, help="exclude this many rows between temporal train/test folds")
-    ap.add_argument("--repo", type=Path, default=Path("."), help="repo root for ledger append")
+    ap.add_argument("--repo", type=Path, help="opt in to appending to the selected repo’s existing run ledger")
     args = ap.parse_args()
     if args.folds < 2 or args.gap < 0:
         ap.error("--folds must be at least 2 and --gap cannot be negative")
@@ -228,7 +235,8 @@ def main() -> int:
     print("\nVERDICT:", verdict(scoring, results))
     if not results:
         return 1
-    append_ledger(args.repo.resolve(), args.data, task, scoring, results)
+    if args.repo is not None:
+        append_ledger(args.repo.resolve(), args.data, task, scoring, results)
     return 0
 
 

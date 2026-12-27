@@ -13,6 +13,13 @@ SPEC.loader.exec_module(profile)
 
 
 class SplitOverlapTests(unittest.TestCase):
+    def test_nullable_csv_preserves_matching_integer(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            train, test = Path(tmp)/'train.csv', Path(tmp)/'test.csv'
+            train.write_text('id,v\n1,9\n2,10\n')
+            test.write_text('id,v\n1,9\n3,\n')
+            self.assertEqual(len(profile.row_hashes(train) & profile.row_hashes(test)), 1)
+
     def test_column_order_is_ignored_but_schema_is_not(self):
         with tempfile.TemporaryDirectory() as tmp:
             train, test = Path(tmp) / 'train.csv', Path(tmp) / 'test.csv'
@@ -42,7 +49,7 @@ class SplitOverlapTests(unittest.TestCase):
         with mock.patch.object(profile, 'HAVE_PANDAS', True):
             with mock.patch.object(profile, '_read', side_effect=OSError('unreadable')):
                 with self.assertRaisesRegex(ValueError, 'cannot read split file'):
-                    profile.row_hashes(Path('unreadable.csv'))
+                    profile.row_hashes(Path('unreadable.parquet'))
 
 
 if __name__ == '__main__':

@@ -21,9 +21,11 @@ Distinguish measured or traced facts from unresolved hypotheses. Never report an
 ## Quick flow
 
 1. Read repo context first if present: `AGENTS.md`, `CLAUDE.md`, `notes/03_architecture.md`, `notes/11_known_issues.md`, and any phase docs describing the data layer.
-2. Run `scripts/parquet-facts.py <repo>` to gather per-file schema fingerprints, timestamp metadata, min/max dates, duplicate-key counts, row-group sizes, and file hashes. A hash is a snapshot, not proof of ingest idempotency.
+2. Run `scripts/parquet-facts.py <repo>` to gather per-file schema fingerprints, timestamp metadata, min/max dates, duplicate-key counts, row-group sizes, and sorted candidate-key fingerprints. A hash is a snapshot, not proof of ingest idempotency.
 3. Read the code the facts flag — connectors/writers for tz and dedup, query/scan sites for `SELECT *`, missing `ORDER BY`, and string-typed dates.
 4. Load [references/audit-playbook.md](references/audit-playbook.md) for the anti-pattern table, severity grading, and the assertion-query format.
+
+Confirm the inferred keys with the writer. Compare consecutive ingests with the same engine, key order and helper version. Treat a fingerprint change after a serializer upgrade as a new baseline. Check null keys, duplicate counts and payload changes separately. Stable keys alone cannot establish idempotency.
 
 ## Output rules
 

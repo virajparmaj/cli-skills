@@ -40,6 +40,8 @@ Distinguish measured or traced facts from unresolved hypotheses. Never report an
 5. Load [Audit Playbook](references/audit-playbook.md) and [Audit Spec](references/audit-spec.md) and follow checklists for what to inspect, how to grade severity, and how to format the report.
 6. If the repo uses a Vite + FastAPI ML stack, read [Workspace Patterns](references/workspace-patterns.md) before finalizing the audit.
 
+When trusted artifacts and fixtures are available, replay one representative input through both training preprocessing and serving. Compare ordered features, units, defaults, artifact version and class mapping before comparing scores. Check that a fallback is distinguishable from a genuine prediction. Do not deserialize unknown artifacts to complete an audit.
+
 ## Output rules
 
 - Cite exact file paths and line ranges for verified findings.

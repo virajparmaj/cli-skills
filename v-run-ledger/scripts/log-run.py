@@ -89,6 +89,7 @@ def cmd_log(args) -> int:
         print(f"data file not found: {data_path}", file=sys.stderr)
         return 1
     try:
+        sha, dirty = git_state(repo)
         digest = file_hash(data_path)
         ensure_ledger(path)
     except (OSError, ValueError) as exc:
@@ -96,7 +97,6 @@ def cmd_log(args) -> int:
         return 1
     params_json = json.dumps(params, sort_keys=True)
     params_hash = hashlib.sha256(params_json.encode()).hexdigest()[:12]
-    sha, dirty = git_state(repo)
     row = {
         "run_id": uuid.uuid4().hex[:10],
         "utc_time": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),

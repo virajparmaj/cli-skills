@@ -14,6 +14,8 @@ Pure stdlib, Python 3.11+. Read-only.
 from __future__ import annotations
 
 import argparse
+import io
+import tokenize
 import json
 import os
 import re
@@ -64,6 +66,16 @@ def iter_sources(repo: Path):
 
 
 def analyze(path: Path, text: str) -> dict | None:
+    # Keep line numbers and quoted cov_type arguments intact.
+    lines = text.splitlines(keepends=True)
+    try:
+        for token in tokenize.generate_tokens(io.StringIO(text).readline):
+            if token.type == tokenize.COMMENT:
+                line, col = token.start
+                lines[line - 1] = lines[line - 1][:col] + "\n"
+    except (tokenize.TokenError, IndentationError):
+        pass  # Notebook magics may prevent full tokenization.
+    text = "".join(lines)
     models = sorted(set(name.upper() for name in MODELS.findall(text)))
     hyp = sorted(set(HYP_TESTS.findall(text)))
     if not models and not hyp:

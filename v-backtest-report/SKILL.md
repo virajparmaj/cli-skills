@@ -21,6 +21,8 @@ Compute metrics from the supplied returns and record return units, observation f
 - This skill **generates** a report. To review or grade an existing backtest for correctness and hidden bugs, use `v-backtest-audit` (the sibling that shares the same metrics contract).
 - It documents finance/strategy runs, not repo architecture. For general project docs use `v-notes` / `v-notes-update`.
 
+Use strictly increasing, unique ISO timestamps, YYYY-MM or numeric period IDs in a column. Convert other labels explicitly on a copy and preserve the originals. Confirm period frequency separately. Undated rows assume input order. Weights need the same date convention and periods, finite positions and one row per return. If weights fail validation, compute returns separately without them and explain why turnover is unavailable.
+
 ## Quick flow
 
 1. Locate the inputs and context before writing anything:

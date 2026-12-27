@@ -5,7 +5,7 @@ description: "Compare Dummy, Linear, RandomForest, and optional XGBoost models u
 
 # Honest Baseline Harness
 
-Prove the tuned model earns its complexity — beat a dummy and a linear baseline under one fair CV protocol, or don't bother.
+Compare each candidate with dummy and linear baselines using a shared split protocol. State which comparisons the observed scores support.
 
 ## Evidence and scope
 
@@ -27,15 +27,13 @@ Keep learned preprocessing inside each cross-validation fold. Use the same rows,
 
 - One markdown table: `model | metric mean ± std | fit time`.
 - One-paragraph verdict, always relative to the dummy and linear baselines (never a bare "XGBoost got 0.84"):
-  - best == dummy → features carry no signal;
-  - best beats dummy by ≤ one CV std → not convincing;
-  - best (forest/xgboost) doesn't beat linear → ship the simpler model;
-  - best beats dummy by > CV std and beats linear → complexity earned.
-- If `experiments/runs.csv` exists, append one row per baseline (pairs with `v-run-ledger`).
+  - If dummy wins, report no observed lift for this protocol. A narrow difference relative to fold spread is inconclusive.
+  - Compare nonlinear lift over linear with fit cost and fold variability. Validate any selected candidate on untouched data before claiming generalization.
+- Only pass --repo when logging is requested. Check that the existing ledger is compatible and verify the appended count. Omit --repo for read-only comparison.
 
 ## Protocol guarantees
 
-- One splitter and seed shared across models; datetime index → `TimeSeriesSplit`.
+- One splitter and seed shared across models; an explicit date column takes precedence over a Parquet DatetimeIndex and then inferred dates. Supply numeric timestamps explicitly. Verify tied timestamps stay on the same side of each split before trusting the result.
 - Every model in a `Pipeline` so scalers fit inside CV, not on full data.
 - Metric auto-picked: binary → roc_auc, multiclass → accuracy, regression → r2.
 

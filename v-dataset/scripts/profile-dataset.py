@@ -42,9 +42,10 @@ def find_data_files(repo: Path) -> list[Path]:
     return sorted(out)
 
 
-def row_hashes(path: Path) -> set[str]:
+def row_hashes(path: Path, *, typed_csv: bool = False) -> set[str]:
     hashes: set[str] = set()
-    if HAVE_PANDAS:
+    # Keep identical CSV fields stable across independent dtype inference.
+    if HAVE_PANDAS and (typed_csv or path.suffix.lower() != ".csv"):
         try:
             df = _read(path)
             df = df.reindex(sorted(df.columns), axis=1)
@@ -179,15 +180,16 @@ def main() -> int:
         ap.error("--train and --test must be supplied together")
     if args.train and args.test:
         try:
-            a, b = row_hashes(args.train), row_hashes(args.test)
+            mixed = (args.train.suffix.lower() == ".csv") != (args.test.suffix.lower() == ".csv")
+            a, b = (row_hashes(path, typed_csv=mixed) for path in (args.train, args.test))
         except (OSError, ValueError) as exc:
             print(f"ERROR: split overlap is unverified: {exc}", file=sys.stderr)
             return 1
         inter = a & b
         print("=== split overlap check ===")
-        print(f"train rows(hashed)={len(a)}  test rows(hashed)={len(b)}  overlap={len(inter)}")
+        print(f"unique train rows={len(a)}  unique test rows={len(b)}  overlap={len(inter)}")
         if inter:
-            print(f"  LEAKAGE: {len(inter)} identical rows appear in BOTH train and test")
+            print(f"  CHECK: {len(inter)} distinct matching rows appear in BOTH train and test")
         else:
             print("  OK: no identical rows shared across splits")
         return 0

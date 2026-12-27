@@ -27,6 +27,8 @@ Distinguish measured or traced facts from unresolved hypotheses. Never report an
 5. Load [references/audit-playbook.md](references/audit-playbook.md) for the convention-trap table and the output contract.
 6. If requested, generate executable known-answer tests with `scripts/run-metric-benchmarks.py <repo> --emit-pytest tests/test_metric_benchmarks.py`.
 
+Inspect top-level module effects before executing the benchmark. Read each fixture status even on exit 0. ERROR indicates an execution gap. For MISSING, check aliases, signatures and coverage. For FAIL, compare units, sign and the intended convention before recommending changes.
+
 ## Output rules
 
 - Emit one table, most-severe first: `metric | file:line | convention detected | benchmark | smallest fix`.

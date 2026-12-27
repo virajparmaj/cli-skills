@@ -21,6 +21,15 @@ edges = load('sample-edge-provenance')
 
 
 class ProvenanceModeTests(unittest.TestCase):
+    def test_downloaded_names_roundtrip(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            (repo/'data').mkdir()
+            for name in ('A.CSV', 'snapshot (1).csv'):
+                (repo/'data'/name).write_text('x\n1\n')
+            self.invoke(repo, '--emit')
+            self.assertEqual([r['status'] for r in self.invoke(repo, '--verify')[1]], ['OK', 'OK'])
+
     def invoke(self, repo, *args):
         output = io.StringIO()
         with mock.patch.object(sys, 'argv', ['inventory', str(repo), '--json', *args]), contextlib.redirect_stdout(output):

@@ -44,21 +44,11 @@ For each block of stable logic that should leave the notebook:
 - give the rewritten import cell for the notebook,
 - note the config cell the imports consolidate into.
 
-## Output contract (ends in one bash block)
+## Cleanup scope
 
-After the tables, emit exactly one fenced `bash` block for mechanical cleanup —
-strip outputs and (optionally) stage — nothing after it:
-
-```bash
-# clear outputs from the selected notebooks (requires nbconvert)
-jupyter nbconvert --clear-output --inplace notebooks/*.ipynb
-
-# Alternative when nbconvert is unavailable: use this skill's stdlib helper.
-# python3 "<loaded-skill-directory>/scripts/strip-outputs.py" notebooks/*.ipynb
-```
-
-Adjust the glob to the repo's actual notebook location. If nothing needs
-cleanup, say so and skip the bash block.
+For requested cleanup, supply only the selected files, for example
+`python3 "<loaded-skill-directory>/scripts/strip-outputs.py" "notebooks/01 explore.ipynb"`.
+Review-only requests do not authorize writes. Avoid broad directory globs.
 
 Use one cleanup method. The bundled helper reads and validates each notebook
 before writing, clears only code-cell outputs and execution counts, preserves

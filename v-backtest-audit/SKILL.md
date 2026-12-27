@@ -28,6 +28,8 @@ This is the umbrella backtest-validity skill. It covers three overlapping failur
 
 Boundaries: for forecasting split correctness use **v-timeseries-leakage**; for live model *serving* reliability use **v-ml**. For repo-wide performance and dead-code audits use **v-scripts**. This skill judges whether the *numbers* can be trusted, not deployment.
 
+For one representative trade reconstruct the latest input release, signal cutoff, order time, fill price, position held and first P&L period. Reconcile the recorded return with fees and slippage charged exactly once. Verify a negative shift is used as a label or actually reaches a decision before classifying it.
+
 ## Quick start
 
 Run relevant scripts to gather scanner candidates and statistical estimates, then inspect the flagged files in context. Confirm the actual trial count, sample length, and annualization before interpreting thresholds.

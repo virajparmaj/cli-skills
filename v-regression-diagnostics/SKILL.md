@@ -25,6 +25,8 @@ Distinguish measured or traced facts from unresolved hypotheses. Never report an
 3. Load [references/diagnostics-playbook.md](references/diagnostics-playbook.md) for the diagnostic checklist and output contract.
 4. Judge each model and write the findings.
 
+Treat fit counts and covariance labels as file-level leads. Trace the estimator to the precise fit and reported result before claiming a diagnostic applies. Check sampling unit, repeated observations, ordering and the hypothesis family. A missing diagnostic call alone does not establish invalid inference.
+
 ## Output rules
 
 - Severity-ranked findings table: `model @ file:line | validity threat | evidence | smallest fix`.

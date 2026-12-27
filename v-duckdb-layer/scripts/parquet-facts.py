@@ -231,7 +231,8 @@ def dup_and_idempotency_duckdb(path: Path, key_cols: list[str]) -> dict:
         ).fetchone()[0]
         # Idempotency signal: md5 over sorted concatenated key tuples. Re-running
         # an idempotent connector must not change this hash.
-        concat = " || '|' || ".join(f"CAST({_sql_ident(k)} AS VARCHAR)" for k in key_cols)
+        # Serialize a whole tuple so a NULL field cannot erase the row.
+        concat = f"to_json(row({key_expr}))"
         idem = con.execute(
             f"SELECT md5(string_agg(k, ',' ORDER BY k)) FROM "
             f"(SELECT {concat} AS k FROM read_parquet({_sql_literal(path)}))"

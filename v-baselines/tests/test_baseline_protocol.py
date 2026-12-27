@@ -2,6 +2,7 @@
 import importlib.util
 from pathlib import Path
 import tempfile
+import sys
 import unittest
 from unittest import mock
 
@@ -21,6 +22,42 @@ SPEC.loader.exec_module(harness)
 
 @unittest.skipIf(pd is None, 'requires pandas, numpy, and scikit-learn')
 class BaselineProtocolTests(unittest.TestCase):
+    def test_ledger_requires_explicit_repo_and_compatible_header(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            path = repo/'data.csv'
+            path.touch()
+            ledger = repo/'experiments/runs.csv'
+            ledger.parent.mkdir()
+            ledger.write_text('custom,other\n')
+            result = ('regression', 'r2', None, {'dummy': (0.1, 0.02, 0.1)})
+            with mock.patch.object(harness, 'run', return_value=result):
+                with mock.patch.object(sys, 'argv', ['run', str(path), 'target']):
+                    with mock.patch.object(harness, 'append_ledger') as append:
+                        self.assertEqual(harness.main(), 0)
+                        append.assert_not_called()
+                with mock.patch.object(sys, 'argv', ['run', str(path), 'target', '--repo', tmp]):
+                    self.assertEqual(harness.main(), 0)
+                    self.assertEqual(ledger.read_text(), 'custom,other\n')
+                    ledger.write_text('run_id,utc_time,model,metric_name,metric_mean,metric_std,note\n')
+                    self.assertEqual(harness.main(), 0)
+                    self.assertEqual(len(ledger.read_text().splitlines()), 2)
+
+    def test_time_index_and_numeric_duration(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)/'events.parquet'
+            df = pd.DataFrame({'x':[0,1,2], 'time_spent':[12,2,4], 'target':[3,1,2]})
+            df.to_parquet(path)
+            x, _, temporal = harness.load_xy(path, 'target', None)
+            self.assertFalse(temporal)
+            self.assertIn('time_spent', x)
+            df.index = pd.to_datetime(['2026-03-01','2026-01-01','2026-02-01'])
+            df.to_parquet(path)
+            x, y, temporal = harness.load_xy(path, 'target', None)
+            self.assertTrue(temporal)
+            self.assertEqual(y.tolist(), [1,2,3])
+            self.assertIn('time_spent', x)
+
     def test_float_classes_and_explicit_integer_regression(self):
         from sklearn.dummy import DummyClassifier, DummyRegressor
         with tempfile.TemporaryDirectory() as tmp:

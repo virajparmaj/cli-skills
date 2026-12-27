@@ -14,6 +14,14 @@ SPEC.loader.exec_module(ledger)
 
 
 class LedgerIntegrityTests(unittest.TestCase):
+    def test_first_log_records_prior_state(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            subprocess.run(['git', 'init', '-q', tmp], check=True)
+            result = self.invoke(tmp)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            with (Path(tmp)/'experiments/runs.csv').open() as f:
+                self.assertEqual(next(csv.DictReader(f))['git_dirty'], 'clean')
+
     def invoke(self, root, *extra):
         return subprocess.run([sys.executable, str(SCRIPT), str(root), '--model', 'Ridge', '--metric', 'r2', '--mean', '.5', *extra], capture_output=True, text=True)
 

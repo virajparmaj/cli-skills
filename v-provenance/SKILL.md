@@ -29,6 +29,8 @@ Hash dataset bytes and trace source claims to acquisition code or existing recor
 4. For vee-cee, run `scripts/sample-edge-provenance.py <repo>` to check the no-edge-without-provenance invariant.
 5. Load [references/provenance-playbook.md](references/provenance-playbook.md) for the card template and output contract.
 
+After emitting requested stubs run --verify again. Report hash matches separately from source completeness. A placeholder for retrieval, transformation or license evidence remains unresolved even when the file hash matches. Keep credentials and signed query parameters out of cards.
+
 ## Output rules
 
 - One inventory table: `dataset | rows | date range | null hotspots | card status`.

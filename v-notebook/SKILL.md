@@ -5,7 +5,7 @@ description: "Review or clean Jupyter notebooks for section order, output bloat,
 
 # Notebook Hygiene & Promotion
 
-Enforce the notebook convention, kill output bloat and unseeded randomness, and move stable logic into `src/` — ending with one paste-ready cleanup command.
+Review notebook hygiene, repeatability and promotion candidates. Keep any requested cleanup limited to selected notebooks.
 
 Stay in review mode for the analysis. The only edits this skill makes are the promotion refactor and output strip, and only when the user asks.
 
@@ -23,17 +23,17 @@ Confirm the effect of section-order, seed, and duplicate-cell scanner results be
 1. Read repo context if present: `CLAUDE.md` (the convention lives there), `README.md`, and the `src/` layout.
 2. Run `scripts/scan-notebooks.py <repo>` for deterministic facts: section order, committed output bytes, mid-notebook imports, success-print presence, unseeded-RNG sites, and duplicate code cells (across notebooks and vs `src/`).
 3. Load [references/notebook-playbook.md](references/notebook-playbook.md) for the convention, the violations-table format, the promotion-plan format, and the output contract.
-4. Produce the violations table and promotion plan, then end with exactly one bash cleanup block.
+4. Report relevant evidence. For a requested promotion, compare outputs from a clean kernel before and after moving code when execution is safe. Inspect side effects before running cells.
 
 For an authorized output cleanup without nbconvert, run `scripts/strip-outputs.py <explicit notebook paths>`. It validates before writing and replaces changed files atomically. Quote paths and select only notebooks in the requested scope.
 
 ## Output rules
 
 - Violations table: `notebook | violation | severity | smallest fix`.
-- Label **duplication** findings **Confirmed from code** (hashes matched); label order/import/success-print findings **Strongly inferred** (heuristic) and confirm by eye.
+- A matching cell hash establishes repeated text. Check inputs, execution order and side effects before treating cells as interchangeable. Keep convention preferences separate from actual reproducibility failures.
 - Trace seed handling across the executed path before calling randomness uncontrolled; shared setup may seed it. Rate the observed reproducibility effect.
 - The promotion plan names the `src/` module + function each stable cell becomes, with type hints and Google docstrings per Veer's Python standards, plus the rewritten import cell.
-- End with exactly one fenced `bash` block for cleanup (strip outputs); nothing after it. If nothing needs cleanup, say so and omit the block.
+- In review mode report proposed changes only. For requested cleanup use explicit notebook paths and verify that source, markdown, metadata and unrelated notebooks were preserved.
 
 ## Scope boundary
 
@@ -46,4 +46,4 @@ For an authorized output cleanup without nbconvert, run `scripts/strip-outputs.p
 
 If the repo has no `.ipynb` files, say so and stop.
 
-See [references/notebook-playbook.md](references/notebook-playbook.md) for the convention, tables, and the cleanup bash-block contract.
+See [references/notebook-playbook.md](references/notebook-playbook.md) for the convention, tables and targeted cleanup procedure.

@@ -230,7 +230,9 @@ def read_existing_cards(repo: Path) -> dict[str, str]:
         # Associate every recorded hash with the file path it appears near.
         current_file: str | None = None
         for line in text.splitlines():
-            fmatch = re.search(r"(data/[\w./\- ]+\.(?:csv|tsv|parquet))", line)
+            fmatch = re.search(r"`(data/[^`]+\.(?:csv|tsv|parquet))`", line, re.I)
+            if not fmatch:
+                fmatch = re.search(r"(data/[\w./\- ]+\.(?:csv|tsv|parquet))", line, re.I)
             if fmatch:
                 current_file = fmatch.group(1).strip()
             hmatch = HASH_LINE.search(line)
