@@ -15,6 +15,8 @@ Start from what the audience needs to see, understand and do. Inspect the suppli
 
 Work to the stage requested. A request for concepts ends with concepts. For a finished design, inspect the rendered work, check the actual copy and contrast, and state what you verified and what remains uncertain. Delivery of files does not include publishing or posting.
 
+For a working interface keep navigation, forms and real state wired through v-ui. For a campaign inspect the exported first and last frame at the intended crop, check text near the edges and verify that the final call to action remains readable without the surrounding caption.
+
 ## Contrast
 
 For flat sRGB pairs, run the [contrast helper](scripts/contrast.py) from this skill's directory with one or more foreground/background pairs, e.g. `python3 scripts/contrast.py 172234 FFFFFF FFFFFF 004D40`. Compare the unrounded result against the threshold in the selected guide. For transparency or photography, sample the composited background behind the text with the lettering hidden. Check the weakest area, including other crops and states.

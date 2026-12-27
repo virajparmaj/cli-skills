@@ -40,6 +40,8 @@ When an improvement depends on unstated facts, flag `[MISSING FACT: ...]` and as
 4. **Audit coverage, projects, ATS QA, and consistency** — Map every JD requirement to resume evidence (`Essential`/`High`/`Preferred` vs `Demonstrated`/`Partially demonstrated`/`Unverified`/`Missing`). Evaluate technical projects on the 9-point project standard and project evidence ladder (tool familiarity < method selection < validation < technical judgment < operational decisioning). Flag claims vulnerable to interview interrogation (missing model rationale, baseline, metric/split, leakage/cost controls, or prototype-vs-production status). Run the 10-point Document QA checklist separately from requirement matching (single-column, selectable-text PDF default, standard labels, ordinary bullets; never claim 10/10 guarantees parsing across every ATS). When application-form answers are also supplied, flag any date, title, location, skill, or authorization discrepancies without guessing which source is right. See [references/bullets-and-projects.md](references/bullets-and-projects.md) and [references/evidence-and-safeguards.md](references/evidence-and-safeguards.md).
 5. **Revise with an audit trail** — Run the 8-step bullet engine for weak or targeted bullets: extract original factual claims -> isolate personal contribution -> map to JD requirement -> extract available method and results -> identify missing evidence -> rewrite using `Contribution + problem/context + method + evidence of outcome` (and decision-narrative / difficult-case rules) without adding unsupported claims -> compare original vs revised -> explain what improved and log every changed metric, technical term, or ownership claim.
 
+If no target posting was supplied, keep job-specific coverage and scoring unassessed. With plain text alone, leave layout and PDF extraction checks unverified. Separate missing evidence from missing experience. For before-and-after scoring hold the target and rubric fixed and explain which verified evidence changed the result.
+
 ## Required output format
 
 Deliver all 12 sections below for a full review (for narrow requests, return only the requested section while preserving all safeguards):
@@ -48,8 +50,8 @@ Deliver all 12 sections below for a full review (for narrow requests, return onl
 2. **Target-role suitability score** — Role-specific weighted score (or role-alignment verdict if outside the five finance/data tracks) kept distinct from resume quality and calibrated to target seniority.
 3. **Technical credibility & reviewer-lens assessment** — Method, baseline, validation rigor, claim confidence (`High`/`Medium`/`Low`), Recruiter vs Hiring Manager vs Technical Interviewer takeaways, and interview-defense questions on vulnerable claims.
 4. **ATS & document integrity assessment** — Reproducible 10-point Document QA result, layout/length/section order, and resume-vs-application discrepancies (kept separate from JD matching and without fake ATS scores).
-5. **Top five strengths** — Backed by specific resume evidence.
-6. **Top five weaknesses** — Prioritized by impact on screening and technical credibility.
+5. **Up to five evidenced strengths** — Backed by specific resume evidence.
+6. **Up to five evidenced weaknesses** — Prioritized by impact on screening and technical credibility.
 7. **Missing job requirements** — Requirement Coverage table (`Requirement | Importance | Resume evidence | Assessment`).
 8. **Bullet-by-bullet recommendations** — Weak/improvable bullets with diagnosis, revised wording (using verified facts only), audit trail of changes, and focused questions where facts are missing.
 9. **Skills to add, remove, or substantiate** — Mapped to `Demonstrated` / `Applied` / `Familiar` / `Unsupported`.

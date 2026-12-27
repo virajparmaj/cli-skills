@@ -40,6 +40,8 @@ Use this skill when auditing a website, landing page, marketing site, content/do
 
 Separate public indexable content from private app routes. Source patterns cannot prove indexing, rankings, crawler access, or Core Web Vitals. Verify rendered output/live responses where available, and use current official guidance for search policy; missing preferred schemas, author pages, comparison pages, or a specific font/style is not automatically a bug.
 
+For a public site sample the homepage, an important deep link and a genuinely missing route. Record intended versus actual status, canonical destination, rendered content and crawl directives per URL. Use v-post-launch for live property checks. Apply the user’s Treg cost and routing rules to requested external visibility data.
+
 ## Workflow
 
 1. Read project context and identify the rendering model, public routes, hosting, and existing SEO/promotion choices. Run the scanner from Quick Start to locate candidates.

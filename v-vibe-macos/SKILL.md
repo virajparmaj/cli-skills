@@ -47,19 +47,19 @@ Identify the distribution channel and framework version first. App Store and dir
 ### 2. Audit App Sandbox & Entitlements
 - **Sandbox Status**: Verify `com.apple.security.app-sandbox = true` for App Store builds.
 - **Least-Privilege Entitlements**: Check network client/server permissions and file access entitlements.
-- **Temporary Exceptions**: Flag any `com.apple.security.temporary-exception.*` entitlements as major App Store rejection risks.
+- **Temporary exceptions** — Check the signed release entitlements and documented need for each exception. Keep unverified store outcomes separate.
 - **Security-Scoped Bookmarks**: Ensure apps that remember user-opened files implement bookmarks so access persists across restarts.
 
 ### 3. Audit Privacy Manifest & Store Review Readiness
 - **Privacy Manifest**: Identify required-reason API usage, tracking, and bundled SDK requirements, then verify applicable `PrivacyInfo.xcprivacy` declarations against current Apple guidance.
 - **Deprecated APIs**: Check for obsolete APIs (`WebView`, `NSArchiver`, deprecated Carbon symbols).
-- **Auto-Update (Sparkle)**: For direct distribution, verify Sparkle 2 is configured with EdDSA public keys (`SUPublicEDKey`).
+- **Updates** — Identify the distribution channel and actual updater. Check signing and verification in the selected mechanism. Skip third-party updater checks for store-managed releases.
 
 ### 4. Audit Native Desktop Architecture & Stability
-- **Atomic File Writes**: Verify all file saves use atomic options (`[.atomic]`) to prevent zero-byte corruptions on power loss or crash.
+- **Saves** — Assess interrupted writes and recovery with a disposable document. Account for atomic replacement, database transactions and framework-managed saves.
 - **SQLite / Database Concurrency**: Trace database access and UI-thread blocking, journal mode, transactions, and timeouts. Recommend WAL only when appropriate to the actual storage model.
-- **Timer & Battery Conservation**: Flag unthrottled polling timers (< 2.0s interval) that drain battery and trigger App Nap throttling.
-- **Retain Cycles**: Check closure captures for missing `[weak self]` in long-lived services or network publishers.
+- **Battery** — Check wakeups and repeated background work while idle. Report measured effects and the lifecycle state that triggers them.
+- **Lifetime** — Trace ownership and cancellation after closing the relevant window or task. Verify retained instances before recommending capture changes.
 
 ### 5. Audit Web-Wrapper Container Security (Electron / Tauri)
 - **Node Integration**: Trace whether untrusted content can reach Node capabilities; assess `nodeIntegration`, navigation restrictions, preload/IPC validation, sandboxing, and context isolation together.

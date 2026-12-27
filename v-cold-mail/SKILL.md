@@ -1,11 +1,13 @@
 ---
 name: v-cold-mail
-description: "Research a recipient, choose a contact and channel, recommend send times, and draft, rate or rewrite cold emails, LinkedIn DMs and follow-ups. Use for job applications, speculative opportunities, networking, referrals and sales outreach, including comparing outreach results."
+description: "Research a recipient, choose a contact and channel, recommend send times, and draft, rate or rewrite first-contact emails and LinkedIn DMs. Use for job applications, speculative opportunities, networking, referrals and sales outreach, including comparing outreach results."
 ---
 
 # Cold outreach
 
 Start with the decision the recipient can make. A recruiter can move an application forward, a manager can assess fit, and a peer can answer a technical question. Optimize for the user's actual goal. Drafting and planning do not authorize sending or scheduling.
+
+For first contact verify whether an application or introduction already occurred. For an existing exchange use v-follow-up-mail to establish the next permitted action before writing. In a linked fintech campaign check project records and contact holds first. Keep standalone drafts separate from campaign writes and never infer delivery from scheduling.
 
 ## Choose the approach
 

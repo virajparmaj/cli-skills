@@ -18,17 +18,17 @@ Resolve bundled `scripts/` and `references/` from the directory containing this 
 1. Run `scripts/next-migration.sh <repo-path>` FIRST to gather deterministic facts:
    - the migrations directory and existing history
    - the naming style in use (UTC timestamp `20260228000000_` vs sequential `001_`)
-   - the exact **next filename** to use
+   - the proposed filename pattern and version prefix
    - a rough current **table inventory** (from `CREATE TABLE` across history)
    - whether `public.update_updated_at_column()` already exists (reuse vs recreate)
    - the typed-client types file to keep in sync (e.g. `src/integrations/supabase/types.ts` or `src/lib/supabase.ts`)
 2. Parse the requested change into one of: **new table**, **add column(s)**, **add index**, **alter/backfill**, or **new policy**. Match against the table inventory so you reference real tables and do not recreate existing ones.
-3. Draft the migration body following [references/migration-template.md](references/migration-template.md). Reuse Veer's conventions exactly:
-   - owner-scoped RLS: `auth.uid() = user_id` for insert/update/delete, public or owner select as appropriate
+3. Draft the migration body following [references/migration-template.md](references/migration-template.md). Match the actual schema and access model. For an owner-scoped example use these conventions:
+   - for owner access verify the actual owner key, SELECT scope, UPDATE old-row visibility and new-row checks. Keep tenant and shared access rules distinct.
    - policy naming `"<table>_<action>"` and `"<table>_<action>_own"`
-   - `updated_at` trigger via the shared `SECURITY DEFINER` + `SET search_path = public` function (only when the table has an `updated_at` column)
+   - reuse a verified timestamp trigger function when compatible. For a new function that only sets NEW.updated_at use invoker privileges.
    - every migration ends with a `-- ROLLBACK` comment block documenting reversal
-4. Write the file to the migrations directory using the exact filename from step 1. Write only this one file.
+4. For a file request substitute the descriptive slug, recheck version uniqueness against current history and create one new file without overwriting a migration. For a preview or SQL-only request return the proposed SQL without writing.
 5. Decide the **types action** (regenerate / no change) and flag any **destructive** statement.
 6. Emit the strict summary below.
 

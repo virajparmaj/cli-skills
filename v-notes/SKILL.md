@@ -25,6 +25,8 @@ Resolve bundled `scripts/` and `references/` from the directory containing this 
   - `Not found in repository`
 - If a required notes file is irrelevant, leave it empty and mention that in the final summary.
 
+For “where did we leave off?” use v-resume-project. If canonical notes already contain work, use v-notes-update for the affected topics. Empty-file conventions apply to new files only. Never blank existing decisions, incident history or user notes. Document environment key names without values.
+
 ## Quick start
 
 1. Run `scripts/discover-repo-surface.sh /absolute/path/to/repo`.

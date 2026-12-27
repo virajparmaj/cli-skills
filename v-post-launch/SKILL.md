@@ -30,6 +30,8 @@ python3 "<skill-path>/scripts/audit_post_launch.py" --repo "<repo>" --json
 
 Read [references/post-launch-playbook.md](references/post-launch-playbook.md) only for the checkpoints being investigated or implemented. The script reports static candidates, not confirmed production readiness. Verify deployed headers, generated routes, DNS settings, and external account state separately when access is available.
 
+For paid visibility work use the project’s Treg ledger, catalog and cost rules. Reuse known public URLs and verified evidence before search. Compare the homepage and a representative deep link on the final production host. Distinguish deployed page behavior, authenticated property reports and search provider estimates. Keep unavailable account metrics unverified.
+
 ## Ten checkpoints and applicability
 
 | Checkpoint | What to verify |

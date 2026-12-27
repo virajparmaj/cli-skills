@@ -52,6 +52,10 @@ For a cleanup request, inventory candidates, prepare a concrete action table, ap
 
 ---
 
+## Measure the outcome
+
+Before authorized changes capture the relevant baseline and command. Repeat with the same tool versions, dataset, cache state and workload afterwards. For noisy timings report median and range over comparable runs when practical. Use the same counting rules for dependencies, duplicate lines or emitted bytes. Show metric, unit, before, after and signed change. Compute 100 × (after − before) / before only for a nonzero baseline. Mark unmeasured effects unknown. For a review give current evidence only. Reuse measurements from the other cleanup workflow.
+
 ## Workflow
 
 ### Step 1: Pre-Flight Baseline Verification

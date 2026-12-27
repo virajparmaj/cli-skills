@@ -1,6 +1,6 @@
 ---
 name: v-auth
-description: "Review authentication and authorization in React, Supabase, Vercel, or FastAPI projects. Use for login/session, protected-route, role, RLS, storage-policy, or backend enforcement audits; report verified boundaries and concrete exploit paths."
+description: "Review authentication and authorization in React, Supabase, Vercel, or FastAPI projects. Use for login/session, protected-route, role, RLS, storage-policy, or backend enforcement audits; report verified access boundaries and missing enforcement."
 ---
 
 # Auth Boundaries Audit
@@ -36,7 +36,7 @@ This skill targets React + Vite SPAs, Supabase + RLS apps, Vercel serverless fun
    - `.env.local.example`
    - `notes/10_deployment.md`
 4. Treat `notes/04_auth_and_roles.md` as the auth baseline when it exists. Verify its claims against code, but do not waste time re-deriving already confirmed facts.
-5. Stay read-only unless the user explicitly asks for fixes.
+5. Keep audits read-only. Apply fixes only within explicit authorization already granted for the active task.
 
 ## Workflow
 
@@ -55,6 +55,8 @@ This skill targets React + Vite SPAs, Supabase + RLS apps, Vercel serverless fun
   - missing or weak multi-factor authentication on sensitive operations
   - account recovery flows with non-expiring or reusable reset tokens
   - API key management: missing rotation, no expiry, keys in client-accessible code
+
+For each protected operation map actor, resource owner, action and enforcing layer. Compare allowed and denied outcomes using local tests or authorized fixtures for the owner, a different user and a signed-out session. Distinguish read and write permissions. Give the exact server or policy location. Mark inaccessible deployed policies unverified.
 
 ## Evidence Standards
 

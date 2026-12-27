@@ -17,6 +17,8 @@ Invoking this skill to clean a repository authorizes its small source edits. Dis
 - Follow the personal `main` default, with contribution exceptions for open-source work and `github.com/saayam-for-all/data` (including clones/worktrees). Do not switch branches, create worktrees, or integrate history during housekeeping. If the checkout is not already appropriate under that policy, finish in audit mode. The rest of `~/Work` is not NGO work.
 - No staging, commits, pushes, PRs, stashes, resets, branch deletion, deployment, remote submissions, or changes to Git identity. Separate explicit authorization for Git operations is handled through the user's Git workflow after cleanup.
 
+For “reset my Codex limits” or “show skill usage”, skip repository maintenance entirely. Direct usage-history questions to v-skill-analytics. For a cleanup preview, report candidates and exclusions without creating a checkpoint or touching source.
+
 ## Allowlist for automatic edits
 
 All conditions must hold: clean eligible checkout; passing baseline; established supported configuration; verified non-use or equivalence; existing adequate validation; small local change; no protected responsibility affected.

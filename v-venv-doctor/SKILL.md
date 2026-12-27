@@ -26,16 +26,18 @@ Use the project lockfile, supported Python version, and dependency declarations 
 ## Output contract (strict)
 
 - First a status table: `check | result | pass/fail`.
-- Then exactly one fenced `bash` code block of ordered fix commands (most fundamental first: create/activate venv → `brew install libomp` → reconcile project requirements), and nothing after it.
+- For unresolved failures give only the commands needed for the selected interpreter. When authorized repairs ran, show the repeated import or dependency check and its outcome. Skip commands for resolved issues.
 - Include only commands that address a real FAIL/WARN from the table.
 - If everything passes, say "environment healthy" and emit no bash block.
+
+Use the project interpreter explicitly for both imports and python -m pip. Compare it with the shell or notebook kernel that produced the failure before changing packages. If an import succeeds there, investigate the launch environment first.
 
 ## What it checks (Apple Silicon focus)
 
 - Per-project venv present and active vs the global `~/.venvs/global` interpreter (Veer's rule).
 - arm64 native vs x86_64 under Rosetta; Python version against the project's declared requirement.
 - `libomp` present for xgboost (the classic macOS import failure).
-- Packages installed from arm64 wheels, not compiled from sdist.
+- Check the active interpreter path and architecture against the actual failing module. A successful source build or absence of a Homebrew formula alone does not justify reinstalling packages.
 - Version drift against project requirements; historical pins apply only if the project explicitly adopts them.
 
 ## Scope boundary

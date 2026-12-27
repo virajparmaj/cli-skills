@@ -46,19 +46,19 @@ Establish the current product, traffic, deployment, and data model before applyi
 ### 2. Audit the 19 Distributed Systems Pillars
 - **Rate Limiting & Abuse Defense**: Check for token/leaky bucket middleware on login, signup, sensitive APIs, and public endpoints.
 - **Caching & Stampede Defense**: Inspect Redis/Memcached integration, cache invalidation hooks on writes, and TTL definitions.
-- **Timeouts & Circuit Breakers**: Ensure every HTTP client call and database query sets an explicit timeout. Verify circuit breakers or fallbacks on external dependencies.
+- **Timeouts** — Trace the effective client, proxy and database deadlines, including inherited defaults. Compare them with observed behavior and the caller’s budget.
 - **Retries, Backoff & Idempotency**: Verify exponential backoff with jitter on retried operations. Ensure POST/payment mutations validate `Idempotency-Key` headers.
-- **Queues & Async Decoupling**: Check that slow operations (email, PDF generation, webhooks, AI) run in worker queues (BullMQ, Celery, SQS) with a configured Dead Letter Queue (DLQ).
+- **Slow operations** — Check user-visible blocking, retry safety and lost work. Evaluate a queue only where it resolves a demonstrated reliability or latency problem.
 
 ### 3. Audit Database & Data Integrity
 - **Migrations & Table Locks**: Verify forward/backward migration files exist and do not lock high-traffic tables.
 - **Indexes & Connection Pooling**: Verify indexes on foreign keys and filter columns. Check for PgBouncer or connection pool configuration.
-- **Integer Money Rule**: Flag any currency, price, or balance stored as `float`, `double`, or `real`. All monetary values must be integer cents or `NUMERIC(12, 4)`.
-- **Soft Deletes & Point-in-Time Recovery**: Check for `deleted_at` soft deletion patterns and documented backup/restore procedures.
-- **Timezones & Unicode**: Ensure all timestamps are UTC `timestamptz` and names support apostrophes (O'Connor), emojis, and right-to-left scripts.
+- **Money** — Check units, precision and rounding across storage, calculations and provider boundaries. Reconcile a representative transaction against the stated convention before reporting a discrepancy.
+- **Data lifecycle** — Check retention, deletion and tested restore behavior against actual requirements. Separate backup coverage from soft deletion.
+- **Time and text** — Distinguish instants, dates and local scheduling rules. Check one round trip across the relevant boundary. Verify that supported names survive serialization and validation.
 
 ### 4. Audit Auth, Multi-Tenancy & Enterprise Readiness
-- **Tenant Isolation & IDOR**: Verify all data queries strictly enforce tenant/organization boundaries (RLS or tenant ID filters). Test for IDOR in route parameters.
+- **Tenant isolation** — Trace actual ownership enforcement from request to persistence. Use authorized local fixtures for distinct principals. Mark tenant checks N/A for single-user systems.
 - **Session Lifecycle & Security**: Check session expiration, global session revocation ("log out of all devices"), and plus-sign email address support (`user+test@`).
 - **Enterprise Features**: Note status of SSO / SAML 2.0, SCIM directory sync, fine-grained RBAC, and support impersonation audit trails.
 - **Secrets & Errors**: Verify zero hardcoded keys and confirm that server errors do not leak stack traces or internal queries.
@@ -68,23 +68,15 @@ Establish the current product, traffic, deployment, and data model before applyi
 - **Layer-First Folders**: Verify whether backend/app is organized by technical layers (`controllers/`, `services/`, `models/`) instead of domain/feature slices (`billing/`, `auth/`, `projects/`).
 - **Duplication**: Identify copy-pasted API handlers, repeated query builders, and redundant schema formatters.
 - **Representable Illegal States**: Check data models and state types for loose booleans allowing impossible states (`isLoading: true, error: Error, data: User`).
-- **God Files**: Flag sprawling backend files or services (> 300 LOC, often 1,000+ LOC).
+- **Coupling** — Trace a real change across responsibilities and consumers. Use file length only to select inspection targets.
 - **Shotgun Surgery**: Check if changing a single status enum or tenant setting requires modifying 10+ files.
 - **Layering Violations**: Verify API routes don't execute raw database queries directly; check backend models don't import HTTP request/response DTOs.
 - **Pass-Through Wrappers**: Identify 1-line facade services that merely delegate to another function without adding logic.
 - **Errors / Validation Not at the Boundary**: Ensure payload validation is performed strictly at API ingress boundaries (Zod/Pydantic) rather than scattered deep in database methods.
 
-### 6. Audit Dashboard Design Slop (The 10 UI Smells)
-- **Tags & Badge Spam**: Flag gratuitous status chips and pill tags plastered across every table row and card.
-- **Italicized Words**: Flag arbitrary italicization in headers and copy.
-- **Instrument Serif + Negative Kerning**: Identify editorial serif headers with `tracking-tighter` forced onto SaaS tools.
-- **Over the Top Detailed UI**: Identify gratuitous telemetry counters, fake activity monitors, and micro-charts cluttering simple dashboards.
-- **Dividers Everywhere**: Flag excessive `<Separator />` and hairline rules fragmenting layouts.
-- **Multiple Color Shades and Opacities**: Audit chaotic opacity layering (`text-white/70`, `bg-neutral-800/40`) causing contrast failures.
-- **Containers with Borders (Box-in-a-Box)**: Flag deeply nested bordered cards cluttering the interface.
-- **Diagrams (The More Detailed, the Worse)**: Scrutinize superfluous Mermaid, SVG, or ASCII diagrams adding visual noise.
-- **Code Breadcrumbs**: Check for fake terminal prompts or deeply nested decorative breadcrumbs.
-- **Section Numbering**: Flag robotic numbered headers ("01 / Billing", "02 / Security", "Step 01").
+### 6. Review dashboard behavior where applicable
+
+Trace an important action through permissions, loading, success, failure and recovery. Check displayed values against the source, preserve input after an error and confirm keyboard reachability. Treat visual preferences separately. Skip UI checks for API-only work.
 
 ### 7. Evaluate the Pre-Launch 20 Gate
 - Check each item in the Pre-Launch 20 scorecard (error tracking, rollback plan, email deliverability, spending caps, webhook verification).

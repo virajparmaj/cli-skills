@@ -45,19 +45,7 @@ matplotlib==3.9.2  seaborn==0.13.2  structlog
    pinned stack              | 2 drifted         | WARN
    ```
 
-2. Then exactly one fenced `bash` code block of ordered fix commands — most
-   fundamental first (create/activate venv → brew libomp → reconcile project
-   requirements) — and nothing after it:
-
-   ```bash
-   python3 -m venv .venv
-   source .venv/bin/activate
-   python -m pip install --upgrade pip
-   brew install libomp
-   pip install numpy==2.1.2 pandas==2.2.3 scipy==1.14.1 \
-     scikit-learn==1.5.2 xgboost==2.1.0 statsmodels==0.14.4 \
-     matplotlib==3.9.2 seaborn==0.13.2 structlog
-   ```
+2. Show ordered commands for unresolved issues only. Use the selected interpreter and current project constraints. For completed repairs include the verification outcome instead of repeating the installation steps.
 
 Only include commands that address a real FAIL/WARN from the table. If
 everything passes, say "environment healthy" and emit no bash block.

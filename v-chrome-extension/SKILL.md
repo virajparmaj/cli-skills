@@ -32,6 +32,8 @@ Use this skill to run a complete release-gate audit for Chrome extensions with s
 5. Check the extension’s actual runtime flows where available: service-worker suspension, permission denial, offline behavior, API failure, and upgrades. Mark unrun tests as unverified rather than failed.
 6. Report evidence-backed submission risk as low, moderate, or high. If the user asks for a numeric score, label it a subjective rubric score with its basis; do not present an uncalibrated percentage as a probability of store rejection.
 
+Compare the release manifest with the development manifest and the actual packaged files when available. Map each requested permission to a shipped feature and user action. Distinguish optional permissions, runtime grants and development-only hosts. If only source is available, leave packaging and store acceptance unverified.
+
 ## Output
 
 For a full audit, use the reference’s sections: scope; policy; permissions/privacy; security; suspicious behavior; functional/edge/error tests; performance; maintainability; UX trust; listing; rejection risks; improvements; verdict and action plan. A focused request may omit unrelated sections.

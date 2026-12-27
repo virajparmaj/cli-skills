@@ -25,6 +25,8 @@ Resolve bundled `scripts/` and `references/` from the directory containing this 
 
 Use the supplied trace, build error, or `file:line` frame to start immediately. Apply the smallest fix when diagnosis/fixing is requested; an explicit explanation-only or review-only request stays read-only. If a necessary fact cannot be established from source or the trace, ask one targeted question while completing independent diagnosis.
 
+For a production-only discrepancy, identify the last known working build and compare the affected URL with its deployed revision first. Hand the exact URL, revision and evidence to v-vercel-doctor for Vercel. For local service startup use v-dev. Avoid rerunning successful discovery.
+
 ## Quick flow
 
 1. Run the locator on the pasted error text against the current repo — this gathers deterministic facts first:

@@ -1,6 +1,6 @@
 ---
 name: v-vercel-doctor
-description: "Diagnose a Vite/React app that works locally but fails on Vercel by comparing environment keys, routing/build config, assets, URLs, and CORS. Review-only unless fixes are requested."
+description: "Trace missing changes on Vercel from Git to the live domain. Diagnose Vite/React divergence by comparing environment keys, routing/build config, assets, URLs, and CORS. Review-only unless fixes are requested."
 ---
 
 # Vercel Divergence Doctor
@@ -25,9 +25,15 @@ Compare the deployed project and environment with the actual local configuration
 
 Resolve bundled `scripts/` and `references/` from the directory containing this `SKILL.md`, and pass the target repository explicitly. If a helper cannot run, inspect the relevant source directly and state the remaining verification gap. Stop after the requested deliverable and applicable checks are complete.
 
+## Trace missing changes first
+
+For “I pushed but cannot see it”, trace the exact feature through the working diff, local commit, configured remote branch tip and production branch. Check ancestry if the tip advanced. Inspect the linked Vercel team, project, root directory, deployment source SHA, build status and domain assignment through the connector or authorized dashboard. Compare the immutable deployment URL and actual production route at the same state. Only then check browser cache, service workers and CDN response headers.
+
+Report each verified hop, first mismatch and any inaccessible evidence. Stop when the discrepancy is explained. Do not redeploy, promote or purge caches without authorization. This trace works across frameworks. Apply the Vite checks below only to a matching project.
+
 ## The four recurring culprits
 
-Almost every "works locally, breaks on Vercel" case is one of these. The script gathers evidence for all four in one pass:
+For Vite runtime differences check these common causes. The script gathers evidence for all four in one pass:
 
 1. **Env-var mismatch** — a key the code reads (`import.meta.env.VITE_*` or `process.env.*`) is set locally in `.env` but absent from Vercel Production, so it resolves to `undefined` in the deployed bundle.
 2. **vercel.json config** — a Vite SPA with client-side routing needs a catch-all rewrite; without it, deep links and refresh 404. Missing headers, function config, or wrong `outputDirectory` also diverge.
@@ -36,7 +42,7 @@ Almost every "works locally, breaks on Vercel" case is one of these. The script 
 
 ## Quick flow
 
-1. Run the evidence gatherer first so the diagnosis rests on deterministic facts, not guesses:
+1. For remaining Vite divergence run the evidence gatherer so the diagnosis rests on deterministic facts, not guesses:
    ```
    scripts/vercel-divergence.sh <repo-path> [--build] [--chunk-kb 500]
    ```
@@ -71,7 +77,7 @@ Emit the diagnosis table and any verified fix commands in this order; add concis
 
 ## Edge cases
 
-- **Not a Vite/Vercel repo** (no `package.json`, no `vercel.json`, no `vite.config.*`): say so and stop — this skill only diagnoses Vite/React → Vercel divergence.
+- **Not a Vite/Vercel repo** (no `package.json`, no `vercel.json`, no `vite.config.*`): skip the Vite-specific script and report only applicable deployment evidence.
 - **No divergence found**: return the table header, a single row-less "Clean:" line covering all four culprits, and skip the fix block. Do not manufacture findings.
 - **Vercel CLI not authed / project not linked**: the script prints a notice instead of the env list. Report remote configuration as unverified; local key absence is not a production finding. Suggest the appropriate read-only listing or dashboard check. Run `vercel link` only when linking the chosen project is authorized.
 - **Build not run** (`--build` omitted): report chunk sizes only if a prior `dist/` exists; otherwise flag chunk analysis as "not measured — re-run with --build" rather than guessing.

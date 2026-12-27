@@ -75,11 +75,7 @@ Rules for the table:
 
 ## Step 3: Gap gate
 
-- If prior phases are all `CONFIRMED`, proceed to Step 4.
-- If any prior phase is `MISSING`, stop and surface it. Do not silently
-  implement on top of a hole. Ask the user whether to (a) backfill the missing
-  prior phase first, or (b) proceed anyway with the gap recorded. Only continue
-  once they choose. Record the choice in the final summary.
+For verification only, report the evidence without changes. For implementation record prior gaps, proceed with independent work and honor prior decisions. Ask only for unresolved blocking choices.
 
 ## Step 4: Implement the requested phase — strictly from the doc
 
@@ -98,7 +94,7 @@ Rules for the table:
 
 ## Step 5: Update the phase doc
 
-After the implementation lands and tests pass:
+For implementation requests only, once all required acceptance items and tests pass:
 
 - Check off every acceptance item the implementation now satisfies: `- [ ]` ->
   `- [x]`. Leave genuinely unmet items unchecked and note why.
@@ -126,13 +122,10 @@ Print a single closing line that states:
   skill expects `phase-NN.md` contract docs and ask where the contracts live.
   Do not invent a phase structure.
 - **Only one phase doc, nothing prior**: skip the prior-phase table (state "no
-  prior phases to verify") and go straight to implementing it from the doc.
+  prior phases to verify") and verify or implement the named phase as requested.
 - **Doc has no acceptance checkboxes**: treat the doc's prose requirements as the
-  contract, list them explicitly as the deliverable set, and append the status
-  stamp without a checkbox pass.
-- **Target phase already stamped `Implemented`**: report that the doc claims
-  completion, run the pre-flight to verify it against code, and ask the user
-  whether they want a re-verification, a fix of any gap, or the next phase.
+  contract. Only stamp a completed implementation after the prose requirements pass.
+- **Already implemented** — Recheck the requested acceptance items. Avoid duplicate stamps and stay within the requested phase.
 
 ## Boundary with other skills
 

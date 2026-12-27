@@ -50,16 +50,18 @@ Based on detected type, run the specialized surface scanner:
 - Consult [references/screenshot-capture-guide.md](references/screenshot-capture-guide.md) for route capture details.
 
 ### 3. Read Context Files (In Order)
-1. `CLAUDE.md` / `GEMINI.md`
+1. Applicable `AGENTS.md`, `CLAUDE.md` and `GEMINI.md`
 2. `notes/00_overview.md` to `notes/03_architecture.md` if present
 3. Existing `README.md`
 4. Main entrypoint / router definitions (`App.tsx`, `routes.ts`, `main.py`, `*App.swift`)
 5. Manifests and build scripts (`package.json`, `Cargo.toml`, `pyproject.toml`, `Makefile`)
 
+For a targeted refresh preserve unrelated copy and sections. For CLI or library projects prefer an executable usage example over a placeholder gallery. Check the documented working directory, package manager, command arguments and actual output using a disposable local example when safe. Do not invent release links, licenses or example results.
+
 ### 4. Build README in Canonical Product Order
 1. **Title and Top Logo / Hero Branding**
 2. **One-sentence value proposition & subtitle**
-3. **Product Preview / Screenshot Table** (HTML `<table>` layout)
+3. **Verified preview or usage example** (use an HTML table for available screenshots)
 4. **Key Features** (bullet points with user benefits, not file internals)
 5. **Quick Start / Installation** (for end-users: binary downloads, dmg, web URL, or clean single-line run command)
 6. **Developer Setup & Verification** (clone, prerequisites, dependencies, dev server, test suite)

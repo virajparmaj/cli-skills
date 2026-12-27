@@ -1,6 +1,6 @@
 ---
 name: v-test
-description: "Test requested functional flows, error recovery, input boundaries, or system reliability in an existing app or API. Report reproducible failures and coverage limits; edit only when fixes are authorized."
+description: "Check if everything works, verify a fix or test the changed flows, error recovery, input boundaries, or system reliability in an existing app or API. Report reproducible failures and coverage limits; edit only when fixes are authorized."
 ---
 
 # Unified Testing & Reliability Suite
@@ -25,8 +25,22 @@ Resolve bundled `scripts/` and `references/` from the directory containing this 
 
 ## Workflow
 
+### Choose depth from the change
+
+Quick for a small fix means reproduce the trigger, run the focused regression and check an adjacent success path. Standard for a feature means trace changed callers and run affected flows and failure paths. Full for a requested release audit covers all applicable modes. Keep required checks at every depth. Reuse results for identical inputs only.
+
+| Change | First checks |
+| --- | --- |
+| Authentication | Signed out, permitted and wrong-role access, logout |
+| Migration | Existing rows, constraints and new writes on disposable data |
+| API or upload | Valid request, invalid input, denied access, size limit and failure recovery |
+| UI | Interaction, keyboard focus, responsive layout and state after reload |
+| Calculation | Hand-computed fixture, units, boundaries and missing inputs |
+
+Keep quick reports short with the command, observed result and limits. Use the detailed report for audits or failures.
+
 ### 1. Discover Testing Surfaces
-Run the error and boundary surface discovery script:
+For broad app discovery run the error and boundary surface script. Skip it when the target is already known.
 ```bash
 bash scripts/discover-error-surface.sh /absolute/path/to/repo
 ```
@@ -66,7 +80,7 @@ Follow [references/system-reliability-checklist.md](references/system-reliabilit
 
 ## Output Contract
 
-Return a structured report with:
+For audits or failures return a structured report with:
 
 ```markdown
 # Test & Reliability Audit Report

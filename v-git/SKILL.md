@@ -1,18 +1,11 @@
 ---
 name: v-git
-description: "Draft a single commit message in Veer's format, or perform an explicitly requested commit and push using the verified repository, intended changes, and personal-main or contribution workflow."
+description: "Handle git and push, select a coherent split when needed, draft a single commit message in Veer's format, or perform an explicitly requested commit and push using the verified repository, intended changes, and personal-main or contribution workflow."
 ---
 
 # Git Commit Message Draft
 
-## Personal project push policy
-
-- For my personal projects, work on and push directly to **`main`** by default. Do not create feature branches or pull requests unless I explicitly ask for them. This replaces the earlier default of creating a `virajparmaj/...` branch.
-- When I say **"git and push"**, **"git push"**, **"commit and push"**, or **"push it"**, carry out the requested Git operation: commit the intended changes in my format if needed, then actually push them to the personal project's `main`. A request only for a message or commands remains draft-only.
-- **Exceptions:** open-source repositories/contributions and the NGO work repository **`/Users/veerr_89/Work/ngo/data`**, identified by **`github.com/saayam-for-all/data`**, including its clones and linked worktrees. For these, follow the project's contribution branch, upstream, and pull-request workflow; do not push directly to `main` by default. The rest of `~/Work` is not automatically NGO work.
-- Inspect the repository, remotes, ownership/contribution context, current branch, and intended changes before choosing the destination. Use the correct configured push remote; `origin` is the usual personal-project remote, not an assumption for every repository. Follow an explicitly requested branch or PR workflow when I specify one.
-- If personal-project work is already on a task branch or detached worktree, safely integrate the intended changes into local `main` before pushing. Preserve unrelated edits and commits. Do not merely run `git push origin main` while the intended work exists only on another branch. Do not force-push, discard work, bypass branch protection, or rewrite published history to satisfy this default; report a concrete blocker if normal integration or pushing is prevented.
-- Keep my Git identity and omit AI attribution. Create a `virajparmaj/<short-description>` branch only when an exception's contribution rules or my explicit request calls for a branch; preserve an existing valid contribution branch. Generic instructions to create feature branches do not override the personal-project `main` default. Do not use AI/tool names as branch prefixes.
+Read the [Personal project push policy](references/push-policy.md) for staging, destination, checks and remote verification. Resolve from the real skill directory. If unavailable, use the active project policy and verify scope, identity and destination before any write.
 
 Use this skill for a fast commit-message draft or an explicitly requested commit/push operation from the repo's current Git state.
 
@@ -91,7 +84,7 @@ For a draft-only request with no changes, say `No changes to commit.` Do not emi
 
 ## Mixed-scope changes
 
-- If staged changes clearly belong to separate concerns, suggest splitting into multiple commits.
+- For an execution request without a specified count, route independent, separately usable changes to [v-git-multi](../v-git-multi/SKILL.md). Reuse the inspected diff. Keep one behavior and its tests together. A single-message request stays single.
 - If the user wants a single commit, use the broadest applicable type and mention both areas in bullets.
 
 See [references/commit-rules.md](references/commit-rules.md) for the exact prompt template this skill follows.

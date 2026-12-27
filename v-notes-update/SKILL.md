@@ -26,6 +26,8 @@ Resolve bundled `scripts/` and `references/` from the directory containing this 
   - `Strongly inferred`
   - `Not found in repository`
 
+Map each changed claim to the supporting implementation and its owning note. Include uncommitted edits and renames, and distinguish local changes from deployed behavior. Recheck cross-links after moves. Preserve timestamps and avoid rewriting unchanged files on an identical second pass.
+
 ## Quick start
 
 1. Run `scripts/discover-notes-drift.sh /absolute/path/to/repo`.

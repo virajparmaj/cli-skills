@@ -14,6 +14,8 @@ Decide what should happen next before writing. A previous email, application, co
 - Count unanswered reminders for this request since the last substantive interaction across channels. Exclude the original message, thank-yous and requested submissions. Opens, read receipts, auto-acknowledgments and out-of-office replies do not establish interest or reset the count. Respect any return date or alternative contact. A bounce calls for checking the address.
 - Use the latest applicable commitment, including revised timelines. Distinguish “I'll update you Friday” from “please contact me Friday” and a date the sender proposed unilaterally. If a missing fact changes the action, ask a focused question or give conditional timing. Never invent a date, referral, result, offer or prior relationship.
 
+Count distinct sent messages from the sender in the relevant exchange. Drafts, approvals and scheduled messages do not start the clock. Check replies, delivery failures and opt-outs before calculating a date. In linked fintech work follow the project’s continuity rules and stop on ambiguous identities or active holds.
+
 ## Choose one next action
 
 Apply these considerations in order.

@@ -22,6 +22,10 @@ Stay in audit mode unless the user explicitly asks for code changes.
 - Confirm candidates in source and current configuration, and use runtime evidence when the conclusion depends on runtime behavior. Cite exact paths/lines or measurements; distinguish verified findings, inferred risks, and unavailable evidence. A failed helper does not invalidate independently verified facts.
 - Read only references relevant to the requested scope. Mark inapplicable checks **N/A** and unavailable checks **UNVERIFIED**; do not infer a missing capability from an unmatched scanner pattern.
 
+## Measure the outcome
+
+Before authorized changes capture the relevant baseline and command. Repeat with the same tool versions, dataset, cache state and workload afterwards. For noisy timings report median and range over comparable runs when practical. Use the same counting rules for dependencies, duplicate lines or emitted bytes. Show metric, unit, before, after and signed change. Compute 100 × (after − before) / before only for a nonzero baseline. Mark unmeasured effects unknown. For a review give current evidence only. Reuse measurements from the other cleanup workflow.
+
 ## Workflow
 
 1. Confirm the target repo. If the user says "this repo", use the current working directory.

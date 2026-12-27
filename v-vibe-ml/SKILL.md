@@ -44,7 +44,7 @@ Map actual provider, tenant, tool, and trust boundaries first. Delimiters alone 
 - Map the AI pipeline: User Input -> Prompt Assembly -> LLM Provider -> Output Parsing / Tool Invocation -> Execution / Response.
 
 ### 2. Audit Prompt Security & Injection Defenses
-- **Raw String Interpolation**: Flag any raw string formatting (`f"System: {user_input}"`) that tangles instructions with untrusted user input.
+- **Instruction boundaries** — Trace untrusted content through prompt construction and downstream actions. Record which controls enforce scope independently of model output.
 - **Delimiter Hygiene**: Verify explicit structural separation (XML tags like `<user_query>` or structured role messages).
 - **Indirect Prompt Injection**: Ensure documents retrieved from external sources (web search, email, uploaded PDFs) are marked untrusted and cannot trigger direct tool execution.
 - **Unsafe Code Execution**: Flag any `eval()` or `exec()` executed directly on LLM output without an isolated microVM/sandbox.
@@ -57,11 +57,11 @@ Map actual provider, tenant, tool, and trust boundaries first. Delimiters alone 
 ### 4. Audit Model Reliability, Versioning & Fallback
 - **Model Versioning**: Check whether the chosen alias or snapshot matches the product’s stability and upgrade policy; verify provider support before recommending a version.
 - **Provider Failures**: Verify bounded retries, timeouts, and a clear failure response for 5xx/429. Assess additional providers only when required, including privacy, tool, and output-contract differences.
-- **Automated Evals**: Verify presence of golden benchmark test suites to detect prompt regressions.
+- **Evaluations** — Replay a representative task and a known failure using approved fixtures. Record model, prompt version, tool outcomes and acceptance criterion. Separate unavailable evaluation evidence from a reproduced failure.
 
 ### 5. Audit RAG Multi-Tenancy & Serving UX
-- **Tenant Isolation in Vector DB**: Verify all vector similarity searches include an explicit tenant/user metadata filter (`filter={"tenant_id": ...}`) to prevent cross-customer data leakage.
-- **Response Streaming**: Ensure interactive endpoints stream tokens via SSE or WebSockets to minimize Time To First Token (TTFT).
+- **Tenant isolation** — Verify the actual access boundary for retrieval, caches and tool results using authorized local fixtures. Consider separate indexes, enforced filters and storage policies.
+- **Response delivery** — Assess latency against the interaction goal. When streaming is used, check cancellation, partial failures and final validation. Batch jobs may need only a completed result.
 - **Structured Output Enforcement**: Verify native JSON schema or Pydantic validation on structured LLM outputs.
 
 ## Output Contract

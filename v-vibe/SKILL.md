@@ -37,7 +37,7 @@ Use this skill when the task is to inspect a repo, not to fix it. Stay in review
 
 1. Absorb repo context before code.
    - Read, in order, if present:
-     1. `CLAUDE.md`
+     1. Applicable `AGENTS.md` and `CLAUDE.md`
      2. `notes/13_prompt_context.md`
      3. `notes/03_architecture.md`
      4. `notes/04_auth_and_roles.md`
@@ -71,18 +71,7 @@ Use this skill when the task is to inspect a repo, not to fix it. Stay in review
      - **Pass-through wrappers**: Trivial one-line wrapper functions, empty abstractions, and facade services that do nothing except delegate to another function without adding behavior, validation, or transformation.
      - **Errors / validation not at the boundary**: Checking inputs deep inside nested business logic or database layers instead of parsing and validating strictly at system boundaries (API ingress, form submission, external API response) using schemas (Zod/Pydantic).
 
-   - Design Slop Indicators (The 10 UI Smells):
-     - **Tags / badge spam**: Gratuitous `<Badge>`, pill tags, and status chips plastered on every single card and heading ("NEW", "FEATURE", "AI-POWERED", "BETA", "v1.2") to simulate visual density.
-     - **Italicized words**: Arbitrary italicization in headings or body copy to simulate editorial design (*effortlessly*, *seamlessly*, *intelligently*, *instantly*).
-     - **Instrument serif, negative kerning**: Overused trendy AI font pairing (serif display headers with `tracking-tighter` / negative letter spacing) applied indiscriminately regardless of brand identity.
-     - **Over the top detailed UI**: Excessive pseudo-complex dashboard metrics, fake activity feeds, micro-widgets, and telemetry counters on simple apps that don't need them.
-     - **Dividers**: Gratuitous horizontal and vertical hairline rules (`<Separator />`, `divide-y`, `border-t`, `border-b`) cutting every minor component into disconnected compartments.
-     - **Multiple color shades and opacities**: Chaotic color hierarchy with arbitrary alpha opacities (`bg-opacity-50`, `text-white/70`, `text-muted-foreground/60`, five different shades of gray/neutral in one view).
-     - **Containers with borders**: "Box-in-a-box-in-a-box" card nesting, where every single paragraph, stat, or list item is wrapped in a `border border-border rounded-lg bg-card p-4`.
-     - **Diagrams (the more detailed, the worse)**: Superfluous ASCII/SVG/Mermaid architecture diagrams, node graphs, or decorative flowcharts that add clutter without semantic or functional value.
-     - **Code breadcrumbs**: Fake terminal prompts, decorative pseudo-code blocks, or deeply nested decorative breadcrumbs (`Dashboard > Analytics > Overview > Metric 1`) cluttering user workflow.
-     - **Section numbering**: Robotic numbered sections ("01 / Features", "02 / Architecture", "03 / Pricing", "Step 01 - Onboarding") typical of generic AI template generation.
-     - **The fake vibe site antipattern (12 missing essentials)**: Shiny surface aesthetics masking the absence of production foundations: (1) Custom 404 page, (2) CTA above the fold, (3) Meta title per page, (4) Meta description per page, (5) Open Graph image, (6) Favicon set, (7) robots.txt, (8) sitemap.xml, (9) Alt text on every image, (10) Loading states, (11) Privacy policy page, (12) Analytics installed. Route full website checks to `v-vibe-web`.
+   - For interface scope, trace a user task through navigation, loading, failure and recovery. Report only observable usability or accessibility consequences. Keep styling preferences separate. Use v-vibe-web for public launch checks and v-ui for visual critique.
 
    - Oversized files and god modules:
      - Inspect files above roughly 300 LOC as candidates; report only demonstrated responsibility or change-coupling problems.
@@ -151,7 +140,7 @@ Use this skill when the task is to inspect a repo, not to fix it. Stay in review
 - Cite files or concrete patterns for every finding.
 - Mark uncertainty clearly as `Verified` or `Unverified Concern`.
 - Respect the repo's actual architecture; do not invent missing systems.
-- Do not edit files unless the user explicitly switches from audit to implementation.
+- Keep reviews read-only. When fixes are already authorized, apply only eligible in-scope changes and verify them.
 
 ## Bundled Resources
 

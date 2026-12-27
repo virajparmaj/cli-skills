@@ -40,6 +40,8 @@ Perform a review-only audit unless fixes are already authorized for the active t
 6. Cite line references from both code and docs when docs confirm, limit, or acknowledge a gap. De-escalate documented trade-offs instead of re-flagging them at full severity.
 7. Prioritize unauthenticated external exploit paths over internal-only or local-only issues. Do not pad with generic OWASP advice.
 
+Trace each relevant configuration value from its source through the build to the actual runtime boundary. Distinguish public identifiers from credentials. Keep secret values out of logs, screenshots, examples and reports. Identify affected files by path and key name. Reuse v-auth evidence for identity and permissions instead of duplicating a finding.
+
 ## Output
 
 Return:

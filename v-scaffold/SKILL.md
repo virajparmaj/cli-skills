@@ -23,7 +23,7 @@ Resolve bundled `scripts/` and `references/` from the directory containing this 
    - Web: `scripts/scaffold-web.sh <target-dir> [project-name] [--supabase] [--force]`
    - Python: `scripts/scaffold-py.sh <target-dir> [package-name] [--no-venv] [--no-notebook] [--force]`
 4. Read the script's `=== manifest (created) ===` and `=== next steps ===` sections. Do not re-invent files — the script owns the deterministic layout. If the user asked for a feature not in the convention list (extra deps, routing, auth), add it as a clearly separate follow-up step, not baked into the scaffold.
-5. Finish with an initial commit in Veer's format (see Output contract). Only run install/commit commands when the user asks you to; otherwise present them as the block to run.
+5. Follow the requested setup scope. Run authorized setup steps and report the actual results. Use v-git for a requested commit. Omit Git initialization inside an existing repository and preserve existing history.
 
 ## What each track writes
 
@@ -34,10 +34,10 @@ Read [references/conventions.md](references/conventions.md) for the exact file l
 
 ## Output contract (strict)
 
-After the scaffolder runs, produce exactly two things:
+After the scaffolder runs, report the manifest and any remaining setup. Exclude already completed commands and clearly mark failures.
 
 1. A **manifest** — a fenced code block listing every file created, one relative path per line, taken verbatim from the script's `=== manifest (created) ===` section (sorted). If any files were skipped because they already existed, list them under a `# skipped (already existed)` comment inside the same block.
-2. A **commands** block — one fenced `bash` code block the user can run as-is: the install/setup commands from the script's `=== next steps ===`, then the initial commit in Veer's exact format:
+2. A **commands** block for pending setup when useful. Include commit commands only if requested. Replace example placeholders with quoted paths for created source files only. Exclude virtual environments and local secrets.
 
 ```bash
 git init -b main
@@ -51,7 +51,7 @@ git commit -m "<type> : <summary 4-5 words>" \
 
 - Before any authorized commit, verify author and committer are `virajparmaj <viraj.parmaj89@gmail.com>`; preserve unrelated existing edits and omit AI attribution. Use `main` for personal projects, except an explicitly requested or contribution workflow.
 - Use `chore` as the commit type for a plain scaffold (`feat` only if the scaffold ships real user behavior).
-- Do not add files, dependencies, or config beyond what the scaffolder wrote. If more is needed, say so as a separate follow-up outside the two blocks.
+- Do not add files, dependencies, or config beyond what the scaffolder wrote. If more is needed, say so as a separate follow-up in the setup status.
 
 ## Edge cases
 

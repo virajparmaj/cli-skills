@@ -15,6 +15,8 @@ Treat route extraction as a candidate inventory and confirm nested paths and gua
 
 Resolve bundled `scripts/` and `references/` from the directory containing this `SKILL.md`, and pass the target repository explicitly. If a helper cannot run, inspect the relevant source directly and state the remaining verification gap. Stop after the requested deliverable and applicable checks are complete.
 
+Use --out with a fresh, git-ignored directory inside the project for initial captures when replacing existing images. Check the final URL, visible page identity and screenshot contents before promoting verified images to docs/screenshots and updating README links. A successful response can still be a generic SPA fallback, skeleton, login redirect or error screen. Use a clean browser context with public data. Skip private or ambiguous results and keep previous valid assets intact.
+
 ## Quick flow
 
 The route scanner uses the target project’s TypeScript parser when available, with a regex fallback that emits only unverified `candidate` entries. Confirm the inventory against the actual router. Resolve relative child paths against their parents, inherited guards, index routes, and configured basenames before capture. Save the reviewed route list as JSON for the capture helper.
@@ -25,7 +27,7 @@ The route scanner uses the target project’s TypeScript parser when available, 
    - `auth` / `protected` — mark SKIPPED (reason: requires login), never fake a placeholder image.
    - `dynamic` (has `:param`) — supply a verified concrete `samplePath` before capture, else SKIPPED (reason: needs a real param).
    - `candidate` — resolve the actual path, basename, and guards before explicitly reclassifying it. Static analysis cannot prove loader authentication or runtime redirects.
-3. Confirm the dev command and port. Check `package.json` scripts (`dev`), `vite.config.*` for `server.port`, and any existing `.claude/launch.json`. Start the dev server (use the preview/launch tooling or `npm run dev`) and wait until it serves.
+3. Confirm the dev script and port. Reuse a healthy server from this checkout or follow v-dev to start the correct app. Check the route list for slug collisions before writing.
 4. Capture: `node scripts/capture-routes.mjs <repo-path> --base-url http://localhost:<port> --routes <routes.json>` (add `--mobile` for 375x812 variants when the user asks). It writes `docs/screenshots/<route-slug>.png`, waits for DOM content and a visible content selector, then prints one line per capture. Set `--wait-for <selector>` or each route’s `readySelector` to identify completed page content; `body` is the fallback and does not prove data finished loading. Set `--timeout-ms <milliseconds>` when necessary.
 5. Wire the README: replace the user's screenshot-placeholder comments (e.g. `<!-- screenshot: home -->`) or stale image paths with the fresh files. Preserve any top-of-README logo/branding placement. See [references/readme-wiring.md](references/readme-wiring.md) for the exact anchor patterns and Markdown to emit.
 6. Emit the manifest table (see Output contract). Stop only the dev server process started for this task; preserve a server that was already running.

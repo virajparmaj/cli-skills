@@ -2,7 +2,7 @@
 
 ## Personal project push policy
 
-Personal projects use `main` directly; do not invent a feature branch or PR. Open-source repositories/contributions and NGO data work (`/Users/veerr_89/Work/ngo/data`, remote identity `github.com/saayam-for-all/data`, including clones/worktrees) follow their contribution branch/PR workflow. Read the skill entrypoint's policy for safe branch integration. Examples assume a personal project already on `main`; substitute the verified contribution branch/remote for exceptions. If the user asks to actually commit/push, execute and report the result; this fenced-block format applies to draft requests only.
+Follow the [shared push policy](../../v-git/references/push-policy.md). Use the command examples only for drafts and substitute the verified target.
 
 Group the working tree's current changes (staged + unstaged + untracked) into a few coherent commits (usually 2-5), each in Veer's strict commit format, and emit them as one paste-ready bash sequence. This extends the single-commit contract in [v-git/references/commit-rules.md](../../v-git/references/commit-rules.md) to N commits — the per-commit title and body format is identical.
 

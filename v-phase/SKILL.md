@@ -8,9 +8,7 @@ description: "Verify claimed prior phase completion, implement the requested pha
 Run one numbered phase-doc contract end to end: verify prior phases from code,
 implement the requested phase strictly from its doc, and update the doc.
 
-The pre-flight (Steps 1-2) is strictly read-only. Do not edit any file during
-pre-flight. Only after the gap gate (Step 3) passes or the user explicitly
-accepts a gap do you write implementation code.
+For a verification request, inspect the named phase and its prerequisites, run permitted checks, report gaps and stop without editing code or phase documents. For implementation, confirm dependencies before writing and honor earlier decisions on known gaps.
 
 ## Evidence and execution
 
@@ -20,7 +18,7 @@ Resolve bundled `scripts/` and `references/` from the directory containing this 
 
 ## Quick flow
 
-1. Load context: read `CLAUDE.md`, `README.md`, `notes/00_overview.md`,
+1. Load context: read applicable `AGENTS.md`, `CLAUDE.md`, `README.md`, `notes/00_overview.md`,
    `notes/03_architecture.md`, `notes/11_known_issues.md`, and the target phase
    doc the user named. Skip missing files.
 2. Run `scripts/phase-status.sh <repo-path>` to gather, per phase doc, its status
@@ -32,13 +30,11 @@ Resolve bundled `scripts/` and `references/` from the directory containing this 
    [references/formula-trace.md](references/formula-trace.md).
 4. Build the strict pre-flight table (see Output contract) for every prior phase
    the user claims complete.
-5. Gap gate: if all prior phases are `CONFIRMED`, proceed. If any is `MISSING`,
-   stop and ask whether to backfill first or proceed with the gap recorded.
+5. For verification only, report the requested checks and stop. For implementation, report prior gaps. Continue independent items. Ask only if a missing prerequisite blocks the requested work and the user has not already decided how to handle it.
 6. Implement the requested phase strictly from its doc — no scope beyond the
    contract. Every unchecked acceptance item is a deliverable; every stated
    formula must be implemented exactly. Add the tests the acceptance items imply.
-7. Update the phase doc: flip satisfied `- [ ]` items to `- [x]`, then append
-   `Status: Implemented — <today's date>`. Never fabricate completion.
+7. Update only satisfied acceptance items. Stamp Implemented once when all required checks pass. Preserve incomplete status and describe remaining blockers otherwise.
 8. Print the one-line final summary (see Output contract).
 
 Follow [references/phase-contract-playbook.md](references/phase-contract-playbook.md)
@@ -85,13 +81,10 @@ gaps recorded (or "no prior gaps").
   skill expects `phase-NN.md` contract docs and ask where the contracts live. Do
   not invent a phase structure.
 - **Only one phase doc, nothing prior**: state "no prior phases to verify", skip
-  the table, and implement it straight from the doc.
+  the table, and follow the requested verification or implementation scope.
 - **Doc has no acceptance checkboxes**: treat its prose requirements as the
-  contract, list them as the deliverable set, and append the status stamp without
-  a checkbox pass.
-- **Target phase already stamped `Implemented`**: run the pre-flight to verify it
-  against code and ask whether the user wants re-verification, a gap fix, or the
-  next phase.
+  contract. Only stamp a completed implementation after checking the prose requirements.
+- **Already implemented** — Verify against current behavior, address only requested gaps and avoid duplicate status stamps or starting another phase.
 
 ## Boundary with other skills
 

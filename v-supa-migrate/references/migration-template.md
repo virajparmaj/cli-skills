@@ -68,16 +68,16 @@ CREATE POLICY "saved_reports_read"
 Only include when the table has an `updated_at` column.
 
 If `scripts/next-migration.sh` reports the function already exists, **omit** the
-`CREATE OR REPLACE FUNCTION` block and add only the `CREATE TRIGGER`. On a first
+`CREATE FUNCTION` block and add only the `CREATE TRIGGER`. On a first
 migration (no history) include the function definition too:
 
 ```sql
 -- Shared updated_at maintainer (include only if not already defined in history)
-CREATE OR REPLACE FUNCTION public.update_updated_at_column()
+CREATE FUNCTION public.update_updated_at_column()
 RETURNS trigger
 LANGUAGE plpgsql
-SECURITY DEFINER
-SET search_path = public
+SECURITY INVOKER
+SET search_path = pg_catalog
 AS $$
 BEGIN
   NEW.updated_at = now();
@@ -91,9 +91,7 @@ CREATE TRIGGER update_saved_reports_updated_at
   EXECUTE FUNCTION public.update_updated_at_column();
 ```
 
-`SET search_path = public` on a `SECURITY DEFINER` function is not optional —
-without it the function is flagged by Supabase's linter and is a privilege-
-escalation risk. Always keep it.
+The trigger changes only the incoming row. Keep the existing function intact when its behavior matches. Check later ALTER and DROP statements before deciding whether to create a function.
 
 ## Add column(s) to an existing table
 

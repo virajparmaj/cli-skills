@@ -22,6 +22,8 @@ Use this skill for evidence-backed, findings-first audits. A review request stay
 - Confirm candidates in source and current configuration, and use runtime evidence when the conclusion depends on runtime behavior. Cite exact paths/lines or measurements; distinguish verified findings, inferred risks, and unavailable evidence. A failed helper does not invalidate independently verified facts.
 - Read only references relevant to the requested scope. Mark inapplicable checks **N/A** and unavailable checks **UNVERIFIED**; do not infer a missing capability from an unmatched scanner pattern.
 
+Use this review for Vite and React implementation details. For site-wide browser or server latency use v-perf. Compare a production build on the same route and data. Trace an expensive request or chunk to its initiating import, render or effect. Verify development-only duplicate work against production before calling it a regression.
+
 ## Workflow
 
 1. Start with repo context, not fixes.

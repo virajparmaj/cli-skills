@@ -34,6 +34,8 @@ A fast website is not just about a green Lighthouse score. People should actuall
 - Confirm candidates in source and current configuration, and use runtime evidence when the conclusion depends on runtime behavior. Cite exact paths/lines or measurements; distinguish verified findings, inferred risks, and unavailable evidence. A failed helper does not invalidate independently verified facts.
 - Read only references relevant to the requested scope. Mark inapplicable checks **N/A** and unavailable checks **UNVERIFIED**; do not infer a missing capability from an unmatched scanner pattern.
 
+Start with the slow user action. Record route, build, device, network, cache state and number of runs. Separate first load from repeat navigation and interaction latency. Compare like-for-like samples after a fix. Keep field percentiles separate from lab traces and show the measured bottleneck before recommending changes.
+
 ## Quick Start
 
 1. Run the deterministic performance scanner:
@@ -56,7 +58,7 @@ A fast website is not just about a green Lighthouse score. People should actuall
 3. **Interaction to Next Paint (INP < 200ms)**: Check event listeners for long tasks (> 50ms) blocking main thread responsiveness.
 4. **Cumulative Layout Shift (CLS < 0.1)**: Audit media, iframes, and dynamic containers for missing dimensions or layout shift triggers.
 5. **Oversized images**: Find uncompressed PNG/JPEG files > 200KB; verify conversion to modern WebP or AVIF formats.
-6. **Image dimensions**: Ensure every `<img>` declares explicit `width` and `height` to allow browser aspect ratio pre-allocation.
+6. **Image dimensions** — Inspect reserved layout space from intrinsic dimensions or CSS aspect ratio. Confirm an actual shift in the affected viewport.
 7. **Lazy-load below-the-fold images**: Add `loading="lazy"` and `decoding="async"` to off-screen images and iframes.
 8. **Hero image priority (NEVER lazy-load hero)**: Verify the main hero / above-the-fold image does NOT have `loading="lazy"`; ensure it has `fetchpriority="high"` (or `<Image priority>` in Next.js).
 9. **Unused JS & heavy dependencies**: Identify heavy libraries (`moment`, `lodash`, `recharts`, `three`, `lottie-web`) and replace with native APIs or modular alternatives.
@@ -68,7 +70,7 @@ A fast website is not just about a green Lighthouse score. People should actuall
 15. **Request waterfalls**: Find sequential `await` chains in `useEffect` or server loaders; parallelize independent operations with `Promise.all` while preserving data dependencies and failure behavior.
 16. **Caching & static asset delivery**: Verify edge CDN delivery and proper `Cache-Control` headers (`immutable` for hashed assets, appropriate public cache directives only for non-sensitive, shareable responses; preserve tenant/auth boundaries for dynamic data).
 17. **Font loading & FOIT**: Verify `font-display: swap` on web fonts; preload the primary above-the-fold `.woff2` font; eliminate render-blocking CSS `@import url(...)`.
-18. **Reduce third-party scripts**: Audit analytics, tracking pixels, and widgets (GTM, Hotjar, Meta Pixel); ensure they load with `async`, `defer`, or `requestIdleCallback`.
+18. **Third-party scripts** — Trace loading cost and dependencies before deferring work. Preserve consent gates, execution order and critical interactions.
 19. **Mobile & throttled network testing**: Test key flows on simulated 4G / 4x CPU slowdown to simulate real-world mobile hardware.
 20. **Zero-regression safety**: Verify that fixes do not break existing features; run all test suites (`npm test`, `pytest`) and production builds (`npm run build`).
 
