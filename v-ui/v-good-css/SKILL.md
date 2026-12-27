@@ -1,5 +1,5 @@
 ---
-name: good-css
+name: v-good-css
 description: "Apply modern CSS to page and component layout, styling, responsive behavior, and interaction states. Use for CSS, Tailwind, inline styles, or CSS-in-JS work within the project's browser and design constraints."
 ---
 
@@ -13,13 +13,13 @@ Each technique is a set of properties and values, so it works in any authoring s
 
 These need no file.
 
-- Write `inline` and `block` properties in place of left, right, top and bottom. Tailwind has them too, as in `mbs-`, `pe-` and `inset-bs-`, so never write `mt-`, `pr-` or `top-`. The block ones need Tailwind 4.2. Below it, write them as arbitrary properties, as in `[margin-block-start:theme(spacing.4)]`.
+- Use logical properties for flow-relative layout and physical coordinates for intentionally fixed edges. Confirm utilities compile in this project. If unavailable, use the equivalent CSS declaration. Verify the intended writing direction.
 - Reuse project color tokens. For new color definitions, prefer `oklch()` when target browsers support it; derive hover, tint, or transparent variants with `color-mix()` where appropriate. Do not replace semantic BoardUI or other design-system tokens with literals.
 - Put sizes that grow with the screen in one `clamp()` token.
-- Put every `:hover` rule inside `@media (hover: hover) and (pointer: fine)`.
+- Keep actions usable without hover. Gate pointer-specific decoration by input capability and preserve equivalent keyboard focus and touch access.
 - Keep a visible keyboard focus indicator with `:focus-visible`; prefer an outline that survives forced-colors mode. Remove a default outline only when an equivalent visible focus treatment is present.
 - Give everything pressable an `:active` state.
-- Put a transition that moves or scales something inside `@media (prefers-reduced-motion: no-preference)`. Name its properties, never `all`, and never use `ease-in`.
+- Respect reduced motion and name transitioned properties. Verify long text, keyboard focus and zoom at the narrowest supported width before hiding overflow.
 - Use `overflow: clip` for purely visual clipping. Keep `hidden`, `auto`, or `scroll` where scroll-container behavior, focus scrolling, sticky positioning, or existing layout semantics require it.
 
 ## Read the entry before you write
@@ -47,4 +47,4 @@ Most entries end with a `Support:` line. Treat version claims as research leads 
 
 ## Motion
 
-Whether something should animate, the design or review of motion, springs, gestures and drag, and checks on a real phone belong to Emil Kowalski's skills `animate`, `review-animations`, `improve-animations`, `find-animation-opportunities` and `mobile-native`. When they are installed, use them for those jobs, and where one disagrees with a value here, use its value. When they are not, use the entries as written and add no motion beyond what an entry or the task calls for.
+Use the project’s existing motion conventions. If an optional motion specialist is available, consult it only for an actual motion task. Preserve the requested interaction when animation is disabled.

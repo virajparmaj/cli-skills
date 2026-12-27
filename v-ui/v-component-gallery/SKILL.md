@@ -1,5 +1,5 @@
 ---
-name: component-gallery
+name: v-component-gallery
 description: "Research interface patterns and compare design-system implementations through component.gallery. Use when component choice, naming, or behavior needs evidence; verify APIs at the original source."
 ---
 
@@ -14,6 +14,8 @@ Use https://component.gallery/components/ as a reference for selecting interface
 - Example category: https://component.gallery/components/modal/ links to dialog implementations. Use https://component.gallery/design-systems/ when comparing libraries or looking for a coherent component family.
 - Narrow examples by the project's technology and available code, usage guidance, and accessibility documentation. Treat gallery tags, screenshots, and maintenance indicators as discovery aids; confirm current facts at the original source.
 - Compare a small relevant set when the choice matters. Prefer an existing project library or native platform element when it meets the need. Do not install multiple design systems simply to reproduce their appearances.
+
+For a choice such as drawer versus dialog, state whether the user must finish the action first, whether background interaction remains available, how focus enters and returns, and how dismissal affects unsaved data. Compare the smallest relevant set and recommend one pattern. For research only, verify the source below and stop before implementation.
 
 ## Follow the original source
 

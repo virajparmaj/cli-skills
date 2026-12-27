@@ -13,6 +13,7 @@ import uuid
 
 REPO = Path(__file__).resolve().parents[1]
 RETIRED = {
+    "boardui", "good-css", "stageshow", "component-gallery", "easyui-components",
     "v-delovable", "v-macos", "v-ml-deploy", "v-production",
     "v-readme-app", "v-readme-web", "v-test-functional",
     "v-test-handling-fallback", "v-test-input-edge",

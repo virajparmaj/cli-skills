@@ -32,9 +32,12 @@ class InstallSkillsTests(unittest.TestCase):
         return installer.make_plan(self.repo, installer.discover(self.repo), [self.target])
 
     def test_nested_skills_install_and_second_run_has_no_changes(self):
-        nested = self.skill("good-css", self.repo / "v-ui")
+        old = self.target / "good-css"
+        old.symlink_to(self.repo / "v-ui/good-css")
+        nested = self.skill("v-good-css", self.repo / "v-ui")
         installer.apply_plan(self.plan())
-        self.assertEqual((self.target / "good-css").resolve(), nested)
+        self.assertFalse(old.is_symlink())
+        self.assertEqual((self.target / "v-good-css").resolve(), nested)
         self.assertTrue(all(a["action"] == "unchanged" for a in self.plan()))
 
     def test_real_directory_prevents_all_mutation(self):

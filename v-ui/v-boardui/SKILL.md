@@ -1,5 +1,5 @@
 ---
-name: boardui
+name: v-boardui
 description: "Implement UI in an existing compatible BoardUI project or when BoardUI is explicitly selected. Use its installed components, semantic tokens, typography, and interaction conventions."
 metadata:
   author: BoardUI
@@ -8,18 +8,18 @@ metadata:
 
 # Building UIs with BoardUI
 
-BoardUI is a React + Tailwind CSS v4 design system for dashboards and agentic interfaces (Next.js first). Components install as source the user owns, under `components/`, with no runtime package. Free components cover the primitives and app shell; BoardUI Pro (one-time purchase, lifetime updates) unlocks chart cards, agent components, and full-page templates.
+BoardUI supplies React and Tailwind components as project source. Check installed versions, current registry status and the project’s license before selecting free or Pro components.
 
 This skill supplies selectively loaded knowledge: the catalog, the rules, and the patterns. For live component source, working snippets, and no-terminal installs, the BoardUI MCP server is the on-demand companion (see "Going deeper").
 
 ## The workflow
 
-Follow this loop whenever building UI in a BoardUI project. Do not skip step 3: never hand-write a lookalike of a component the registry already ships.
+For review or discovery, inspect local files without running init or add. For implementation, resolve the installed export first. Preserve customized components and install only missing pieces. Verify the configured aliases in the consuming package.
 
 1. **Detect setup and compatibility.** Inspect `boardui.json`, configured paths, installed components, and package peer requirements; missing default paths alone does not prove setup is absent. Initialize only when BoardUI is selected and compatible with the existing React/Tailwind stack. Check current installation docs, then run `npx boardui@latest init --yes` when needed and follow its framework-specific stylesheet wiring. Preserve existing agent rules and customized files; do not add `--overwrite` or perform an unrelated framework migration.
 2. **Discover.** Component names are exact. Look them up in [references/components.md](references/components.md) (the full catalog with install commands and usage examples) instead of guessing. `npx boardui list` prints the free names.
-3. **Install, never rebuild.** `npx boardui@latest add <name> [more names] --yes` writes the source files and installs missing npm deps. Keep `--yes`: without a terminal the CLI cannot ask its questions, so it stops with exit code 1 instead. Registry dependencies resolve transitively, so installing `data-table` also brings the pieces it builds on.
-4. **Compose.** Import through the `@/` alias, e.g. `import { Button } from "@/components/base/buttons/button"`. Style only with the design rules below; page recipes live in [references/patterns.md](references/patterns.md).
+3. **Install missing components only.** `npx boardui@latest add <name> [more names] --yes` writes the source files and installs missing npm deps. Keep `--yes`: without a terminal the CLI cannot ask its questions, so it stops with exit code 1 instead. Registry dependencies resolve transitively, so installing `data-table` also brings the pieces it builds on.
+4. **Compose.** Use actual exports and configured paths. The default alias might resolve to another workspace. Check the importing package with its type checker and exercise the control in the running interface. See [page recipes](references/patterns.md).
 5. **Verify before finishing.** No raw palette classes, no hand-stacked type utilities, no `dark:` color overrides, classes merged with `cx()`. If any slipped in, fix them.
 
 ## Design rules

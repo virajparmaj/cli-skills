@@ -1,5 +1,5 @@
 ---
-name: easyui-components
+name: v-easyui-components
 description: "Find and integrate suitable easyui.site React components when EasyUI is requested or resolves a concrete component need. Preserve existing project tokens, libraries, and framework compatibility."
 ---
 
@@ -28,6 +28,8 @@ Use EasyUI as a preferred component source when it fits the requested React inte
 - Add only the selected component and its necessary dependencies. Adapt paths, exports, tokens, colors, typography, spacing, and motion to the existing application. Preserve applicable upstream license notices when copying source.
 - Connect controls to real application behavior. Treat sample data, authentication screens, payment displays, and simulated upload progress as demos until connected to the application's actual services.
 - Check keyboard interaction, focus behavior, labels, responsive layout, and reduced-motion support in the integrated result; do not assume library claims establish these properties.
+
+For an animated or pointer-driven control, test keyboard activation and touch without hover. Keep the semantic action available when motion is disabled. Check client-only dependencies against the project’s rendering boundary and verify a clean reload without hydration errors.
 
 ## Verify and report
 

@@ -14,15 +14,21 @@ Start with the kind of UI the user needs and choose the relevant design guidance
 - For a new page or app screen, a substantial restyle or redesign, or a page-level visual critique, use [the design and visual review guide](references/design-and-visual-review.md). Start with the audience, the main action or question, and the material the project can actually show. For a targeted component or CSS change, use the relevant specialist and verify the affected UI.
 - Select the modules below yourself; do not ask the user to choose a skill. Ask about the actual desired result only when missing information materially changes the deliverable and cannot be inferred.
 
+## Preserve project decisions
+
+Read existing design tokens, approved references and project design notes before proposing changes. When asked to remember a choice, update the project's existing design guide or a short .design/design-system.md. Record approved and rejected patterns with scope, source and date. Link tokens and components instead of duplicating values. A single experiment is not approval. Keep decisions within this project.
+
+For visual comparisons capture the same route, viewport, scale, theme, content and interaction state before and after. Check overflow using scroll and client widths, inspect clipped controls and neighboring sections, and distinguish intended changes from regressions. Include evidence for affected mobile and desktop views and loading, empty or error states when applicable. Never commit private screenshots by default.
+
 ## Select the relevant modules
 
 | Need | Read | Role |
 | --- | --- | --- |
-| Write, edit, or review CSS, Tailwind, inline styles, layouts, or responsive behavior | [good-css/SKILL.md](good-css/SKILL.md) | Implementation techniques for styling. Use with other modules whenever styling is involved. |
-| Choose an interaction pattern, identify a component name, or compare how design systems solve a UI problem | [component-gallery/SKILL.md](component-gallery/SKILL.md) | Research and discovery across design systems. Follow selected entries to their original documentation or code. |
-| Add or enhance a React component where an EasyUI implementation may fit, or the user explicitly requests EasyUI | [easyui-components/SKILL.md](easyui-components/SKILL.md) | Obtain actual component code and adapt it to the application. |
-| Build or extend a BoardUI project, explicitly use BoardUI, or select a coherent component system for a compatible React dashboard or chat interface | [boardui/SKILL.md](boardui/SKILL.md) | Use BoardUI's official catalog, source installation, semantic tokens, typography, and page recipes. Apply the integration guidance below before project setup. |
-| Create a mocked product screen, marketing product shot, feature-card illustration, or authored animation with simulated cursor interactions | [stageshow/SKILL.md](stageshow/SKILL.md) | Compose and rehearse a still or animated scene using the bundled React/CSS kit. |
+| Write, edit, or review CSS, Tailwind, inline styles, layouts, or responsive behavior | [v-good-css/SKILL.md](v-good-css/SKILL.md) | Implementation techniques for styling. Use with other modules whenever styling is involved. |
+| Choose an interaction pattern, identify a component name, or compare how design systems solve a UI problem | [v-component-gallery/SKILL.md](v-component-gallery/SKILL.md) | Research and discovery across design systems. Follow selected entries to their original documentation or code. |
+| Add or enhance a React component where an EasyUI implementation may fit, or the user explicitly requests EasyUI | [v-easyui-components/SKILL.md](v-easyui-components/SKILL.md) | Obtain actual component code and adapt it to the application. |
+| Build or extend a BoardUI project, explicitly use BoardUI, or select a coherent component system for a compatible React dashboard or chat interface | [v-boardui/SKILL.md](v-boardui/SKILL.md) | Use BoardUI's official catalog, source installation, semantic tokens, typography, and page recipes. Apply the integration guidance below before project setup. |
+| Create a mocked product screen, marketing product shot, feature-card illustration, or authored animation with simulated cursor interactions | [v-stageshow/SKILL.md](v-stageshow/SKILL.md) | Compose and rehearse a still or animated scene using the bundled React/CSS kit. |
 
 Open each selected module's `SKILL.md` before using it. Resolve its relative references, kit, examples, and scripts from that module's own folder. Retain the full bundled resources; this entry point is routing guidance, not a replacement for their instructions.
 
@@ -38,7 +44,7 @@ Open each selected module's `SKILL.md` before using it. Resolve its relative ref
 
 ## BoardUI integration
 
-The bundled [official skill](boardui/SKILL.md) and its references provide BoardUI knowledge; project initialization happens only when implementing with BoardUI. Check current [installation docs](https://www.boardui.com/installation) and actual package peer requirements. The documented stack is React 19 and Tailwind CSS v4. Do not upgrade React or Tailwind solely because a UI task triggered this router; use the existing system when adopting BoardUI would require an out-of-scope migration.
+The bundled [official skill](v-boardui/SKILL.md) and its references provide BoardUI knowledge; project initialization happens only when implementing with BoardUI. Check current [installation docs](https://www.boardui.com/installation) and actual package peer requirements. The documented stack is React 19 and Tailwind CSS v4. Do not upgrade React or Tailwind solely because a UI task triggered this router; use the existing system when adopting BoardUI would require an out-of-scope migration.
 
 For a selected, compatible BoardUI implementation, run commands from the destination package using the project's package manager conventions. The documented npm examples for a coding agent are:
 
