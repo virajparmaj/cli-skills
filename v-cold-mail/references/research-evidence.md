@@ -1077,6 +1077,8 @@ getapplier.com
 
 ### B. Subject lines: what can we actually prove?
 
+> See [subject-line-research.md](subject-line-research.md) and [subject-line-framework.json](subject-line-framework.json) for the expanded Dec 2026 job-seeker subject-line research, contextual rubric (`R`/`P`/`D`/`N`/`T`/`X`/`U`), 14-source register, and 30 paired decisions.
+
 This research uncovered a significant evidence gap.
 
 There are commercial subject-line experiments and recruiter-to-candidate studies, but very little independently measured data on job seekers emailing employers.

@@ -1,0 +1,1102 @@
+{
+  "version": 1,
+  "scope": "Subject only. Provisional editorial quality, never probability.",
+  "order": [
+    "If contact is prohibited, stop. Follow an explicit required subject exactly for the channel it governs (X).",
+    "For the same ask in a real thread, preserve the subject (T). A materially new opening can start a fresh subject.",
+    "Use R for an application. Prefer role plus ID for routing, role plus relevant evidence for the manager.",
+    "For genuine networking through a shared tie use N. For a specific analysis, demonstration or technical question use P. Otherwise use D for a business topic or job inquiry.",
+    "Use U if context is missing. Choose only one mode. Explicit recipient instructions outrank inferred preferences."
+  ],
+  "gates": [
+    "Reject fake Re or Fwd, fictitious referrals, unsupported results, false applications, wrong company, misleading incident alerts, intrusive details and required-format violations.",
+    "Withhold unverified facts and rescore a truthful rewrite. A topic that conceals a pure job ask needs a role or inquiry cue.",
+    "Score clutter only under readability, irrelevant praise under relevance and ambiguous routing under forwardability. Never double deduct for a single defect."
+  ],
+  "anchors": {
+    "Intent": [
+      "Wrong purpose",
+      "Ambiguous",
+      "Broad task",
+      "Clear task",
+      "Exact task or role"
+    ],
+    "Relevance": [
+      "Unrelated",
+      "Generic",
+      "Industry",
+      "Team or skill",
+      "Direct match to work or relationship"
+    ],
+    "Forwardability": [
+      "Misroutes",
+      "Opaque",
+      "Needs body",
+      "Routable",
+      "Self-contained topic or unique ID"
+    ],
+    "Readability": [
+      "Incomprehensible",
+      "Hype or clutter",
+      "Dense phrasing",
+      "Clear with one removable element",
+      "Natural and immediately clear"
+    ]
+  },
+  "mode_columns": [
+    "description",
+    "Intent",
+    "Relevance",
+    "Forwardability",
+    "Readability"
+  ],
+  "modes": {
+    "R": [
+      "Posted role",
+      40,
+      20,
+      25,
+      15
+    ],
+    "P": [
+      "Technical work or sample",
+      20,
+      40,
+      25,
+      15
+    ],
+    "D": [
+      "Business topic or inquiry",
+      25,
+      35,
+      25,
+      15
+    ],
+    "N": [
+      "Genuine connection",
+      25,
+      35,
+      20,
+      20
+    ],
+    "T": [
+      "Thread continuity",
+      40,
+      20,
+      25,
+      15
+    ],
+    "X": [
+      "Required format",
+      25,
+      25,
+      25,
+      25
+    ],
+    "U": [
+      "Unknown",
+      25,
+      25,
+      25,
+      25
+    ]
+  },
+  "score": "Reject overrides scoring. Sum(weight * rating / 4) rounded to one decimal. If changing any debatable rating by one reverses the choice, report a near tie.",
+  "zero_weight": [
+    "founder age",
+    "company age",
+    "region alone",
+    "funding alone",
+    "recipient first name alone",
+    "length alone"
+  ],
+  "prompt": "Evaluate only the subject for the supplied fixed message. Inputs are the actual message or verified summary, outreach goal, posting and subject instructions, relationship and thread, recipient responsibilities and public language, company stage and sector, candidate evidence, and location if relevant. Separate verified facts from assumptions. Respect no-contact instructions. Apply the decision order and truth gates. Select one mode and cite the deciding fact. Write two genuinely different subjects that the unchanged message supports. Score both with four visible ratings and the selected weights. Explain what each sacrifices, give a confidence label, identify the fact that would reverse the choice, and return the recommended subject verbatim. Never invent proof or identity, estimate founder age, write the body or send anything. If essential information is missing give a conditional choice with placeholders.",
+  "refs": [
+    {
+      "id": 1,
+      "author": "Amit Matani, Wellfound, Dec 4 2026",
+      "url": "https://wellfound.com/blog/how-to-cold-email-a-startup-founder-for-a-job",
+      "finding": "Founder listed on ≥1 job at 285/451 pre-seed, 266/544 seed, 70/262 A and 10/88 B companies. Author recommends a forwardable topic. Strong description of this platform, weak evidence for wording. Applications do not test subject lines."
+    },
+    {
+      "id": 2,
+      "author": "Cathy Xie, Business Insider, Mar 1 2026",
+      "url": "https://www.businessinsider.com/job-seeker-landed-job-cold-emailing-the-ceo-2026-2",
+      "finding": "One marketing hire after a housing CEO received “My landlord inspired this email.” Genuine connection, posted opening, no comparison. Weak transfer to technical jobs."
+    },
+    {
+      "id": 3,
+      "author": "Eli Kamerow, May 18 2021",
+      "url": "https://elikamerow.medium.com/cold-emailing-for-startup-interviews-11a8f6c1012c",
+      "finding": "One practitioner reports startup interviews with a names plus role format. No denominators or isolated effect. A straightforward alternative to humor."
+    },
+    {
+      "id": 4,
+      "author": "UW–Superior Link Center, undated",
+      "url": "https://uwsuper.edu/wp-content/uploads/Submitting-Materials-via-Email-Example.pdf",
+      "finding": "Application example includes title, ID when applicable and name. Procedural guidance with no response comparison. Most relevant for formal hiring."
+    },
+    {
+      "id": 5,
+      "author": "Brian DeChesare, Mergers & Inquisitions, 2021",
+      "url": "https://mergersandinquisitions.com/how-to-cold-email-for-an-internship/",
+      "finding": "Finance practitioner suggests genuine ties, university and internship timing, with replies in thread. Advice for internships, limited generalization to full-time roles."
+    },
+    {
+      "id": 6,
+      "author": "Aspire Fiber, Hacker News, Dec 2026",
+      "url": "https://news.ycombinator.com/item?id=50716606",
+      "finding": "One employer explicitly requests HN in the subject. Strong for that instruction alone. No evidence that extra words actually trigger rejection."
+    },
+    {
+      "id": 7,
+      "author": "Anonymous interviewee, Mergers & Inquisitions, Sep 9 2013 comment",
+      "url": "https://mergersandinquisitions.com/private-equity-internship-to-investment-banking-networking/",
+      "finding": "Successful banking candidate reports using “Internship & Advice”. One historical case. The offer cannot be credited to wording."
+    },
+    {
+      "id": 8,
+      "author": "Anonymous job seeker, Reddit r/jobsearch, Dec 2026",
+      "url": "https://www.reddit.com/r/jobsearch/comments/1yu6o3g/i_emailed_my_resume_directly_to_76_people_instead/",
+      "finding": "Reported 0 replies across 76 direct contacts using posting titles. Unknown delivery and targeting. No control. Weak counterexample to title alone as a guarantee."
+    },
+    {
+      "id": 9,
+      "author": "Anonymous candidate, Reddit r/Career, Jul 20 2025",
+      "url": "https://www.reddit.com/r/Career/comments/1m4jzdu",
+      "finding": "Reports interviews with a quick question tied to role and company. Unverified, no counts. The specificity may matter more than the preamble."
+    },
+    {
+      "id": 10,
+      "author": "DeAngelo & Feng, Mar 28 2019",
+      "url": "https://doi.org/10.1177/0894439319839924",
+      "finding": "2,021 professors across 24 US institutions. Professional address plus unclear subject had highest opening likelihood. Survey completion evidence favored address professionalism. Experimental but very indirect for jobs."
+    },
+    {
+      "id": 11,
+      "author": "Sahni, Wheeler & Chintagunta, 2018",
+      "url": "https://www.gsb.stanford.edu/faculty-research/publications/personalization-email-marketing-role-non-informative-advertising",
+      "finding": "Millions across three advertisers. Main experiment with name increased opens from 9.05% to 10.80% and leads from 0.39% to 0.51%. Randomized advertising evidence only."
+    },
+    {
+      "id": 12,
+      "author": "Defau & Zauner, Sep 8 2023",
+      "url": "https://link.springer.com/article/10.1007/s11002-023-09701-7",
+      "finding": "Two German-language field experiments. First-name test in student career outreach failed to reproduce significant open or click gains. Second tested formal surname treatment in a different audience. Avoid blanket name bonuses."
+    },
+    {
+      "id": 13,
+      "author": "Brian Dean, Backlinko and Pitchbox, 2019",
+      "url": "https://backlinko.com/email-outreach-study",
+      "finding": "12 million outreach emails to 3 million sites. 36–50 characters had the highest reply rate. Observational link outreach with campaign selection effects. No interview data or hard cutoff."
+    },
+    {
+      "id": 14,
+      "author": "John-Jacobs1, Wall Street Oasis, date unverified",
+      "url": "https://www.wallstreetoasis.com/forum/job-search/whats-wrong-with-my-cold-email",
+      "finding": "One banking networker reported roughly 15% replies with university-based subjects. Unknown denominator, recipient mix and positive outcomes. A school alone cannot establish an advantage."
+    }
+  ],
+  "cases": [
+    {
+      "id": 1,
+      "context": "1–10, pre-seed lender, technical founder, no posting, seeking work",
+      "mode": "P",
+      "a": {
+        "line": "Credit modeling work across 10 economic regimes",
+        "ratings": [
+          4,
+          4,
+          3,
+          4
+        ],
+        "score": 93.8,
+        "status": "eligible"
+      },
+      "b": {
+        "line": "UIUC statistics grad interested in lending",
+        "ratings": [
+          3,
+          2,
+          4,
+          4
+        ],
+        "score": 75,
+        "status": "eligible"
+      },
+      "why": "The project shows what you can model. The degree alone leaves the method open.",
+      "source": 1,
+      "confidence": "Low"
+    },
+    {
+      "id": 2,
+      "context": "1–10, same lender, former underwriter CEO, speculative",
+      "mode": "D",
+      "a": {
+        "line": "Credit risk work across changing economic conditions",
+        "ratings": [
+          4,
+          4,
+          3,
+          4
+        ],
+        "score": 93.8,
+        "status": "eligible"
+      },
+      "b": {
+        "line": "Ten-regime clustering for credit risk",
+        "ratings": [
+          3,
+          2,
+          4,
+          3
+        ],
+        "score": 72.5,
+        "status": "eligible"
+      },
+      "why": "The business question comes first. Use clustering only when the CEO discusses methods.",
+      "source": 1,
+      "confidence": "Low"
+    },
+    {
+      "id": 3,
+      "context": "1–10, bootstrapped 12-year-old credit boutique, owner, exploratory",
+      "mode": "D",
+      "a": {
+        "line": "Credit research opportunities at Oak Lane",
+        "ratings": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "score": 100,
+        "status": "eligible"
+      },
+      "b": {
+        "line": "Interested in joining a startup",
+        "ratings": [
+          2,
+          1,
+          1,
+          4
+        ],
+        "score": 42.5,
+        "status": "eligible"
+      },
+      "why": "The firm and function survive forwarding. Age tells you little about the owner's inbox.",
+      "source": 1,
+      "confidence": "Low"
+    },
+    {
+      "id": 4,
+      "context": "1–10, seed AI, CTO posts an ML opening about constrained devices",
+      "mode": "R",
+      "a": {
+        "line": "ML engineer applicant — STM32 inference",
+        "ratings": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "score": 100,
+        "status": "eligible"
+      },
+      "b": {
+        "line": "Interested in edge AI",
+        "ratings": [
+          2,
+          2,
+          3,
+          4
+        ],
+        "score": 63.8,
+        "status": "eligible"
+      },
+      "why": "The device matches the post and prior work. The alternative loses the vacancy.",
+      "source": 1,
+      "confidence": "Low"
+    },
+    {
+      "id": 5,
+      "context": "11–50, seed payments, founder, actual onboarding sample enclosed",
+      "mode": "P",
+      "a": {
+        "line": "Analyst inquiry — merchant onboarding teardown",
+        "ratings": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "score": 100,
+        "status": "eligible"
+      },
+      "b": {
+        "line": "Payments analyst inquiry",
+        "ratings": [
+          4,
+          2,
+          3,
+          4
+        ],
+        "score": 73.8,
+        "status": "eligible"
+      },
+      "why": "A real sample makes this specific. Without it the first line fails verification.",
+      "source": 1,
+      "confidence": "Low"
+    },
+    {
+      "id": 6,
+      "context": "11–50, consumer housing, CEO hiring for marketing, genuine renter story",
+      "mode": "D",
+      "a": {
+        "line": "My rent search led me to your marketing role",
+        "ratings": [
+          4,
+          4,
+          4,
+          3
+        ],
+        "score": 96.3,
+        "status": "eligible"
+      },
+      "b": {
+        "line": "Marketing manager application",
+        "ratings": [
+          4,
+          2,
+          4,
+          4
+        ],
+        "score": 82.5,
+        "status": "eligible"
+      },
+      "why": "A true product story demonstrates voice. A formal queue would favor the second.",
+      "source": 2,
+      "confidence": "Low"
+    },
+    {
+      "id": 7,
+      "context": "11–50, B2B SaaS, first data hire, founder hiring directly",
+      "mode": "R",
+      "a": {
+        "line": "First data hire — churn analysis project",
+        "ratings": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "score": 100,
+        "status": "eligible"
+      },
+      "b": {
+        "line": "A question about retention",
+        "ratings": [
+          2,
+          2,
+          3,
+          4
+        ],
+        "score": 63.8,
+        "status": "eligible"
+      },
+      "why": "The founder can identify a candidate and see evidence. A question fits a research discussion.",
+      "source": 1,
+      "confidence": "Low"
+    },
+    {
+      "id": 8,
+      "context": "11–50, seed health AI, scientist founder, technical exchange",
+      "mode": "P",
+      "a": {
+        "line": "How stable are low-risk patient groups?",
+        "ratings": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "score": 100,
+        "status": "eligible"
+      },
+      "b": {
+        "line": "UIUC statistics research",
+        "ratings": [
+          2,
+          2,
+          2,
+          4
+        ],
+        "score": 57.5,
+        "status": "eligible"
+      },
+      "why": "The question names a research decision. Use only if the message actually asks it.",
+      "source": 1,
+      "confidence": "Low"
+    },
+    {
+      "id": 9,
+      "context": "11–50, quant fund, PM, sharing real negative result",
+      "mode": "P",
+      "a": {
+        "line": "Why my spread forecast lost to carry-forward",
+        "ratings": [
+          4,
+          4,
+          4,
+          3
+        ],
+        "score": 96.3,
+        "status": "eligible"
+      },
+      "b": {
+        "line": "My high-yield research",
+        "ratings": [
+          3,
+          3,
+          4,
+        4
+        ],
+        "score": 85,
+        "status": "eligible"
+      },
+      "why": "An honest baseline comparison gives a PM a reason to read. Use Why only with an explanation.",
+      "source": 1,
+      "confidence": "Low"
+    },
+    {
+      "id": 10,
+      "context": "11–50, PE firm, partner, genuine alumni networking",
+      "mode": "N",
+      "a": {
+        "line": "Fellow UIUC alum exploring healthcare investing",
+        "ratings": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "score": 100,
+        "status": "eligible"
+      },
+      "b": {
+        "line": "Healthcare investing careers",
+        "ratings": [
+          3,
+          2,
+          3,
+          4
+        ],
+        "score": 71.3,
+        "status": "eligible"
+      },
+      "why": "The shared school explains the approach while preserving the sector.",
+      "source": 5,
+      "confidence": "Low"
+    },
+    {
+      "id": 11,
+      "context": "51–200, Series A fintech, risk manager, opening",
+      "mode": "R",
+      "a": {
+        "line": "Risk analyst — credit modeling across cycles",
+        "ratings": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "score": 100,
+        "status": "eligible"
+      },
+      "b": {
+        "line": "Credit modeling across cycles",
+        "ratings": [
+          3,
+          3,
+          4,
+          4
+        ],
+        "score": 85,
+        "status": "eligible"
+      },
+      "why": "Keep the position visible when the manager has several openings.",
+      "source": 4,
+      "confidence": "Low"
+    },
+    {
+      "id": 12,
+      "context": "51–200, Series B payments, recruiter, filed application",
+      "mode": "R",
+      "a": {
+        "line": "Fraud Analyst application — FA-214",
+        "ratings": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "score": 100,
+        "status": "eligible"
+      },
+      "b": {
+        "line": "UIUC statistics grad interested in fraud",
+        "ratings": [
+          3,
+          2,
+          3,
+          4
+        ],
+        "score": 73.8,
+        "status": "eligible"
+      },
+      "why": "A verified ID resolves ambiguity. Avoid implying fraud experience.",
+      "source": 4,
+      "confidence": "Moderate for process"
+    },
+    {
+      "id": 13,
+      "context": "51–200, Series A insurance, pricing lead, no vacancy",
+      "mode": "D",
+      "a": {
+        "line": "Pricing analyst inquiry — model stability research",
+        "ratings": [
+          4,
+          4,
+          4,
+          3
+        ],
+        "score": 96.3,
+        "status": "eligible"
+      },
+      "b": {
+        "line": "Open positions in insurance?",
+        "ratings": [
+          3,
+          2,
+          2,
+          4
+        ],
+        "score": 63.8,
+        "status": "eligible"
+      },
+      "why": "The second could go to any team. The first names transferable work.",
+      "source": 1,
+      "confidence": "Low"
+    },
+    {
+      "id": 14,
+      "context": "51–200, hardware company, engineering lead, speculative",
+      "mode": "P",
+      "a": {
+        "line": "Embedded ML roles — STM32 benchmarks",
+        "ratings": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "score": 100,
+        "status": "eligible"
+      },
+      "b": {
+        "line": "Python and machine learning experience",
+        "ratings": [
+          2,
+          2,
+          2,
+          4
+        ],
+        "score": 57.5,
+        "status": "eligible"
+      },
+      "why": "A platform and deliverable narrow the fit to the team.",
+      "source": 1,
+      "confidence": "Low"
+    },
+    {
+      "id": 15,
+      "context": "51–200, energy analytics, VP expanding industrial data team",
+      "mode": "D",
+      "a": {
+        "line": "Industrial analytics — NOx modeling project",
+        "ratings": [
+          4,
+          4,
+          3,
+          3
+        ],
+        "score": 90,
+        "status": "eligible"
+      },
+      "b": {
+        "line": "Congrats on the expansion",
+        "ratings": [
+          1,
+          1,
+          2,
+          4
+        ],
+        "score": 42.5,
+        "status": "eligible"
+      },
+      "why": "A completed project gives the expansion a concrete connection to your background.",
+      "source": 1,
+      "confidence": "Low"
+    },
+    {
+      "id": 16,
+      "context": "51–200, remote SaaS, head of analytics, no hiring signal",
+      "mode": "D",
+      "a": {
+        "line": "Analytics openings on the retention team?",
+        "ratings": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "score": 100,
+        "status": "eligible"
+      },
+      "b": {
+        "line": "Remote data jobs in the US",
+        "ratings": [
+          3,
+          2,
+          2,
+          4
+        ],
+        "score": 63.8,
+        "status": "eligible"
+      },
+      "why": "If the team exists, the question gives the lead a specific answer to provide.",
+      "source": 1,
+      "confidence": "Low"
+    },
+    {
+      "id": 17,
+      "context": "201–500, Series C lender, talent partner, Chicago requisition",
+      "mode": "R",
+      "a": {
+        "line": "Credit Analyst — Chicago — CA-82",
+        "ratings": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "score": 100,
+        "status": "eligible"
+      },
+      "b": {
+        "line": "Credit Analyst — UIUC statistics",
+        "ratings": [
+          4,
+          3,
+          4,
+          4
+        ],
+        "score": 95,
+        "status": "eligible"
+      },
+      "why": "Location separates parallel postings when the hiring team uses it.",
+      "source": 4,
+      "confidence": "Moderate for process"
+    },
+    {
+      "id": 18,
+      "context": "201–500, Series D healthcare, manager, modeling job",
+      "mode": "R",
+      "a": {
+        "line": "Data scientist — patient selection stability",
+        "ratings": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "score": 100,
+        "status": "eligible"
+      },
+      "b": {
+        "line": "MS Statistics seeking data science role",
+        "ratings": [
+          4,
+          2,
+          3,
+          4
+        ],
+        "score": 83.8,
+        "status": "eligible"
+      },
+      "why": "The manager can connect the research to a stated responsibility.",
+      "source": 1,
+      "confidence": "Low"
+    },
+    {
+      "id": 19,
+      "context": "201–500, consulting, director, explicit introduction permission",
+      "mode": "N",
+      "a": {
+        "line": "Maya Chen suggested I ask about risk consulting",
+        "ratings": [
+          4,
+          4,
+          4,
+          3
+        ],
+        "score": 95,
+        "status": "eligible"
+      },
+      "b": {
+        "line": "Risk consulting opportunities",
+        "ratings": [
+          3,
+          2,
+          4,
+          4
+        ],
+        "score": 76.3,
+        "status": "eligible"
+      },
+      "why": "A real introduction explains why this director. Permission is required for the first.",
+      "source": 5,
+      "confidence": "Low"
+    },
+    {
+      "id": 20,
+      "context": "201–500, logistics, operations lead, informational intent",
+      "mode": "D",
+      "a": {
+        "line": "How your team forecasts delivery delays",
+        "ratings": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "score": 100,
+        "status": "eligible"
+      },
+      "b": {
+        "line": "Operations analyst application",
+        "ratings": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "score": null,
+        "status": "reject"
+      },
+      "why": "The second misstates the purpose when no application exists.",
+      "source": 1,
+      "confidence": "Low"
+    },
+    {
+      "id": 21,
+      "context": "501–1,000, established lender, recruiter, prior interview for another job",
+      "mode": "R",
+      "a": {
+        "line": "Loan Growth Analyst — previous credit interview",
+        "ratings": [
+          4,
+          4,
+          4,
+          3
+        ],
+        "score": 96.3,
+        "status": "eligible"
+      },
+      "b": {
+        "line": "Following up on my interview",
+        "ratings": [
+          2,
+          1,
+          3,
+          4
+        ],
+        "score": 58.8,
+        "status": "eligible"
+      },
+      "why": "The role changed. A fresh subject avoids confusion with the old decision.",
+      "source": 4,
+      "confidence": "Moderate for process"
+    },
+    {
+      "id": 22,
+      "context": "501–1,000, investment firm, senior researcher, published note",
+      "mode": "P",
+      "a": {
+        "line": "Your note on high-yield spread persistence",
+        "ratings": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "score": 100,
+        "status": "eligible"
+      },
+      "b": {
+        "line": "Quant research career advice",
+        "ratings": [
+          3,
+          2,
+          3,
+          4
+        ],
+        "score": 68.8,
+        "status": "eligible"
+      },
+      "why": "The first fits a specific question about the note. A career request alone needs the second.",
+      "source": 1,
+      "confidence": "Low"
+    },
+    {
+      "id": 23,
+      "context": "501–1,000, retail, growth manager, newly posted role",
+      "mode": "R",
+      "a": {
+        "line": "Growth Analyst — retention cohort project",
+        "ratings": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "score": 100,
+        "status": "eligible"
+      },
+      "b": {
+        "line": "I love your product",
+        "ratings": [
+          1,
+          1,
+          1,
+          4
+        ],
+        "score": 36.3,
+        "status": "eligible"
+      },
+      "why": "The project matters only if completed and relevant to the job.",
+      "source": 3,
+      "confidence": "Low"
+    },
+    {
+      "id": 24,
+      "context": "501–1,000, manufacturer, recruiter, required exact subject HN",
+      "mode": "X",
+      "a": {
+        "line": "HN",
+        "ratings": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "score": 100,
+        "status": "eligible"
+      },
+      "b": {
+        "line": "HN — software engineer",
+        "ratings": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "score": null,
+        "status": "reject"
+      },
+      "why": "An explicit instruction settles the decision even when extra detail seems useful.",
+      "source": 6,
+      "confidence": "High for instruction"
+    },
+    {
+      "id": 25,
+      "context": "1,001–5,000, bank, model validation VP, project exchange",
+      "mode": "P",
+      "a": {
+        "line": "Model stability over 200 resamples",
+        "ratings": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "score": 100,
+        "status": "eligible"
+      },
+      "b": {
+        "line": "A question about machine learning",
+        "ratings": [
+          2,
+          2,
+          3,
+          4
+        ],
+        "score": 63.8,
+        "status": "eligible"
+      },
+      "why": "The resample count describes a method without implying financial impact.",
+      "source": 1,
+      "confidence": "Low"
+    },
+    {
+      "id": 26,
+      "context": "1,001–5,000, payments, engineering manager, fraud role",
+      "mode": "R",
+      "a": {
+        "line": "Fraud ML opening — model validation research",
+        "ratings": [
+          4,
+          4,
+          4,
+          3
+        ],
+        "score": 96.3,
+        "status": "eligible"
+      },
+      "b": {
+        "line": "Stopping more fraud with AI",
+        "ratings": [
+          2,
+          1,
+          2,
+          4
+        ],
+        "score": 52.5,
+        "status": "eligible"
+      },
+      "why": "The first distinguishes relevant skills from an unverified result.",
+      "source": 4,
+      "confidence": "Low"
+    },
+    {
+      "id": 27,
+      "context": "1,001–5,000, healthcare, analyst peer, alumni conversation",
+      "mode": "N",
+      "a": {
+        "line": "UIUC alum curious about claims analytics",
+        "ratings": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "score": 100,
+        "status": "eligible"
+      },
+      "b": {
+        "line": "Can you refer me?",
+        "ratings": [
+          1,
+          1,
+          2,
+          4
+        ],
+        "score": 45,
+        "status": "eligible"
+      },
+      "why": "The second asks for a different commitment than a conversation.",
+      "source": 5,
+      "confidence": "Low"
+    },
+    {
+      "id": 28,
+      "context": "5,000+, public bank, talent acquisition, new application",
+      "mode": "R",
+      "a": {
+        "line": "Quantitative Analyst — Global Finance — Q17",
+        "ratings": [
+          4,
+          4,
+          4,
+          3
+        ],
+        "score": 96.3,
+        "status": "eligible"
+      },
+      "b": {
+        "line": "A note for the finance team",
+        "ratings": [
+          2,
+          1,
+          2,
+          4
+        ],
+        "score": 52.5,
+        "status": "eligible"
+      },
+      "why": "Team and requisition allow routing when titles repeat.",
+      "source": 4,
+      "confidence": "Moderate for process"
+    },
+    {
+      "id": 29,
+      "context": "5,000+, public tech, hiring manager, same application follow-up",
+      "mode": "T",
+      "a": {
+        "line": "Data Scientist — Search Quality",
+        "ratings": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "score": 100,
+        "status": "eligible"
+      },
+      "b": {
+        "line": "Checking in on my application",
+        "ratings": [
+          3,
+          2,
+          3,
+          4
+        ],
+        "score": 73.8,
+        "status": "eligible"
+      },
+      "why": "Keep the original thread titled with the role. A new generic subject discards context.",
+      "source": 5,
+      "confidence": "Moderate for process"
+    },
+    {
+      "id": 30,
+      "context": "5,000+, insurer, director after layoffs, genuine informational ask",
+      "mode": "D",
+      "a": {
+        "line": "How your team validates claims models",
+        "ratings": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "score": 100,
+        "status": "eligible"
+      },
+      "b": {
+        "line": "Hiring after the layoffs?",
+        "ratings": [
+          1,
+          1,
+          2,
+          4
+        ],
+        "score": 42.5,
+        "status": "eligible"
+      },
+      "why": "The first reflects the professional question. The second speculates about staffing.",
+      "source": 1,
+      "confidence": "Low"
+    }
+  ]
+}
