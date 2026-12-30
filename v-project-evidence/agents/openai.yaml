@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Evidence"
+  short_description: "Extract, refresh or audit résumé project evidence"
+  default_prompt: "Use $v-project-evidence to update the canonical résumé evidence for this project."

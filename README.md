@@ -1,6 +1,6 @@
 # CLI skills
 
-This checkout contains 54 primary workflows and 5 UI specialists. Installed symlinks keep local improvements available across projects.
+This checkout contains 55 primary workflows and 5 UI specialists. Installed symlinks keep local improvements available across projects.
 
 The [December workflow review](reviews/2026-12-27-workflows.md) covers 37 primary workflows and all five UI specialists, with regression evidence and validation limits.
 
@@ -72,6 +72,7 @@ The tests cover collection validation, skipped-test detection, installation, rep
 | Request | Entry point |
 | --- | --- |
 | Where did we leave off? | [v-resume-project](v-resume-project/SKILL.md) checks current work against prior plans. |
+| Save this project for résumé tailoring | [v-project-evidence](v-project-evidence/SKILL.md) extracts or refreshes the canonical career record and audits library coverage. |
 | Get this running locally | [v-dev](v-dev/SKILL.md) verifies the local stack and reports how to stop it. |
 | Can I remove this field? | [v-impact](v-impact/SKILL.md) checks consumers and existing Graphify evidence. |
 | Which features really work? | [v-feature-audit](v-feature-audit/SKILL.md) traces each promised outcome. |
